@@ -28,7 +28,7 @@ This approach is well-suited to short, contained edits and less suited to restru
 
 ## What Acrobat gives you that a browser tool doesn't
 
-To be fair to Acrobat: it has capabilities a lightweight browser-based editor doesn't try to replicate, like advanced form field design, complex redaction workflows, and deep integration with enterprise document systems. If your job involves that kind of document work daily, a paid tool built for it may genuinely earn its cost. But for the edit most people need — one line, one date, one typo — that's a lot of software (and a subscription) for a five-second task.
+To be fair to Acrobat: it has capabilities a lightweight browser-based editor doesn't try to replicate, like advanced form field design, complex redaction workflows, and deep integration with enterprise document systems. If your job involves that kind of document work daily, a paid tool built for it may genuinely earn its cost. But for the edit most people need — one line, one date, one typo — that's a lot of software (and a subscription) for a five-second task. For merging, splitting and compressing too, see these [Acrobat alternatives that need no install](/blog/adobe-acrobat-alternative-no-install/).
 
 ## Doing it without uploading anywhere
 

@@ -1,5 +1,14 @@
 const SITE = 'https://localdobe.com';
 
+export const organization = {
+  '@type': 'Organization',
+  name: 'localdobe',
+  url: SITE,
+  logo: `${SITE}/icons/icon-512.png`,
+  description: 'Free, private, in-browser PDF tools',
+  sameAs: ['https://github.com/murugu-21/localdobe'],
+};
+
 // Cloudflare Workers assets 308-redirects slash-less paths to their trailing-slash
 // form, and the sitemap always emits trailing slashes — keep JSON-LD urls in sync.
 function withTrailingSlash(url: string): string {
@@ -30,8 +39,9 @@ export function articleJsonLd(title: string, description: string, slug: string, 
     description,
     datePublished: pubDate.toISOString(),
     url: withTrailingSlash(`${SITE}/blog/${slug}`),
-    author: { '@type': 'Organization', name: 'localdobe' },
-    publisher: { '@type': 'Organization', name: 'localdobe', url: SITE },
+    image: `${SITE}/og.png`,
+    author: organization,
+    publisher: organization,
   };
 }
 
@@ -42,12 +52,7 @@ export function aboutJsonLd(description: string): object {
     name: 'About localdobe',
     url: withTrailingSlash(`${SITE}/about`),
     description,
-    about: {
-      '@type': 'Organization',
-      name: 'localdobe',
-      description: 'Free, private, in-browser PDF tools',
-      url: SITE,
-    },
+    about: organization,
   };
 }
 

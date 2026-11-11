@@ -5,7 +5,8 @@ import { z } from 'astro/zod';
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
   schema: z.object({
-    title: z.string().max(70),
+    // [slug].astro appends ' | localdobe' (12 chars); crawlers flag <title> over 70.
+    title: z.string().max(58),
     description: z.string().min(70).max(160),
     pubDate: z.coerce.date(),
     tags: z.array(z.string()).default([]),

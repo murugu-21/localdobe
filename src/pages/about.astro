@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { aboutJsonLd } from '../lib/seo';
 const description = "localdobe is a set of free PDF tools that run entirely in your browser — no uploads, no watermarks, no signup. Here’s why it exists and how it works.";
+import EmailLink from '../components/astro/EmailLink.astro';
 ---
 <Base title="About localdobe — free, private PDF tools" {description} canonicalPath="/about"
   jsonLd={[aboutJsonLd(description)]}>
@@ -61,9 +62,7 @@ const description = "localdobe is a set of free PDF tools that run entirely in y
     <p>
       There’s no account system and no support portal — if a tool mishandles one of your
       files, a result looks wrong, or there’s a tool you wish existed, email{" "}
-      <a href="mailto:murugu2001@gmail.com" class="font-medium text-accent underline underline-offset-2 hover:text-ink">
-        murugu2001@gmail.com
-      </a>
+      <EmailLink class="font-medium text-accent underline underline-offset-2 hover:text-ink" />
       . Bug reports are just as welcome on the{" "}
       <a href="https://github.com/murugu-21/localdobe/issues">GitHub issue tracker</a>, which
       is the better place for anything worth discussing in public. Since files are never

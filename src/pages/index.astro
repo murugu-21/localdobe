@@ -5,15 +5,16 @@ import ToolCard from '../components/astro/ToolCard.astro';
 import FeatureGrid from '../components/astro/FeatureGrid.astro';
 import { toolGroups } from '../lib/tools';
 import { getCollection } from 'astro:content';
+import { organization } from '../lib/seo';
 
 const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 3);
 const jsonLd = [
-  { '@context': 'https://schema.org', '@type': 'Organization', name: 'localdobe', url: 'https://localdobe.com' },
+  { '@context': 'https://schema.org', ...organization },
   { '@context': 'https://schema.org', '@type': 'WebSite', name: 'localdobe', url: 'https://localdobe.com' },
 ];
 ---
 <Base title="localdobe — free PDF tools, no watermarks, no uploads"
-  description="The free alternative to installing a heavyweight PDF suite or uploading your files to converter sites: merge, split, compress, edit, and protect PDFs entirely in your browser. No watermarks, no signup."
+  description="Merge, split, compress, edit and protect PDFs free, right in your browser. Your files never leave your device. No watermarks, no uploads, no signup."
   canonicalPath="/" {jsonLd}>
   <Hero />
   <section class="mx-auto mt-12 max-w-5xl px-4">

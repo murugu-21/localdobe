@@ -1,5 +1,5 @@
 ---
-title: 'How to split a confidential PDF safely (without uploading it)'
+title: 'How to split a confidential PDF without uploading it'
 description: 'Bank statements, contracts, medical records: how to split or extract pages from sensitive PDFs without handing a full copy to a random server.'
 pubDate: 2026-08-23
 tags: ['split', 'privacy', 'how-to']

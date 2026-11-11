@@ -1,5 +1,5 @@
 ---
-title: 'Split PDF into separate pages — free, no upload, no watermark'
+title: 'Split PDF into separate pages: free, no upload'
 description: 'Split a PDF into separate pages or extract a range of pages for free — no upload, no watermark, no signup. Everything runs locally in your browser.'
 pubDate: 2026-06-19
 tags: ['split', 'how-to', 'privacy']

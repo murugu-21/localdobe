@@ -1,5 +1,5 @@
 ---
-title: 'Is it safe to use online PDF tools? What happens to your files'
+title: 'Are online PDF tools safe? Where your files go'
 description: 'When you upload a PDF to a free online tool, where does it go? Retention policies, breach risk, and the local-first alternative.'
 pubDate: 2026-06-27
 tags: ['privacy', 'how-to']

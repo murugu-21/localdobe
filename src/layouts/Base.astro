@@ -6,6 +6,7 @@ import { toolGroups } from '../lib/tools';
 import PostHog from '../components/posthog.astro';
 import { Heart } from 'lucide-react';
 import NavLinks from '../components/astro/NavLinks.astro';
+import EmailLink from '../components/astro/EmailLink.astro';
 interface Props {
   title: string;
   description: string;
@@ -19,7 +20,7 @@ const canonical = canonicalHref.endsWith('/') ? canonicalHref : `${canonicalHref
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (href: string) => currentPath === href;
 const sponsorUrl = 'https://github.com/sponsors/murugu-21';
-const supportEmail = 'murugu2001@gmail.com';
+const ogImage = new URL('/og.png', Astro.site).href;
 ---
 <!doctype html>
 <html lang="en">
@@ -60,7 +61,15 @@ const supportEmail = 'murugu2001@gmail.com';
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:site_name" content="localdobe" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="localdobe: free PDF tools that never upload your files" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     <link rel="alternate" type="application/rss+xml" title="localdobe blog" href="/rss.xml" />
     {pwaInfo && <Fragment set:html={pwaInfo.webManifest.linkTag} />}
     {jsonLd.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
@@ -290,7 +299,7 @@ const supportEmail = 'murugu2001@gmail.com';
         <footer class="mt-24 border-t border-border py-10 text-center text-sm text-muted">
           <p class="font-medium">No watermarks. No uploads. No signup.</p>
           <p class="mt-2">
-            © 2026 localdobe · <a href="/privacy/" class="underline">Privacy</a> · <a href="/about/" class="underline">About</a> · <a href={`mailto:${supportEmail}`} class="underline">Contact</a> · <a href="/blog/" class="underline">Blog</a> · <a href="https://github.com/murugu-21/localdobe" class="underline" target="_blank" rel="noopener">Open source</a>
+            © 2026 localdobe · <a href="/privacy/" class="underline">Privacy</a> · <a href="/about/" class="underline">About</a> · <EmailLink class="underline" label="Contact" /> · <a href="/blog/" class="underline">Blog</a> · <a href="https://github.com/murugu-21/localdobe" class="underline" target="_blank" rel="noopener">Open source</a>
           </p>
           <p class="mt-3">
             No ads, no paid tier —{' '}

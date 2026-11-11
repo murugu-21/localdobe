@@ -1,5 +1,5 @@
 ---
-title: 'Open source PDF tool: the license behind localdobe (MIT & Apache 2.0)'
+title: 'Open source PDF tool: MIT & Apache 2.0 licensed'
 description: 'localdobe is an open source PDF tool: MIT-licensed code, an Apache-2.0 engine (pdfcpu), all running in your browser. This is why we open-sourced it.'
 pubDate: 2026-08-19
 tags: ['open-source', 'licensing', 'privacy', 'security']

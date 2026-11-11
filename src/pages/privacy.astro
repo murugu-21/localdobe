@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-const description = 'localdobe processes every PDF locally in your browser — files never reach a server. This policy details exactly what data exists: hosting logs, site analytics, and on-device storage.';
+const description = 'localdobe processes every PDF in your browser, so files never reach a server. This policy lists the data that does exist: logs, analytics, local storage.';
+import EmailLink from '../components/astro/EmailLink.astro';
 ---
 <Base title="Privacy Policy — localdobe" {description} canonicalPath="/privacy">
   <article class="prose prose-slate mx-auto max-w-3xl px-4 pt-12 dark:prose-invert">
@@ -171,9 +172,7 @@ const description = 'localdobe processes every PDF locally in your browser — f
     <h2>10. Contact</h2>
     <p>
       Questions about this policy, or about anything on this site, can go to{" "}
-      <a href="mailto:murugu2001@gmail.com" class="font-medium text-accent underline underline-offset-2 hover:text-ink">
-        murugu2001@gmail.com
-      </a>
+      <EmailLink class="font-medium text-accent underline underline-offset-2 hover:text-ink" />
       . In the same spirit as the rest of this page: that is a personal Gmail inbox, so an
       email you send puts your address and whatever you write in it into Google’s hands
       under{" "}

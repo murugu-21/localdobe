@@ -1,0 +1,20 @@
+---
+// The address ships base64-encoded and is decoded client-side, so non-JS
+// scrapers never see it. A literal mailto in the HTML would be rewritten by
+// Cloudflare's Email Obfuscation into a /cdn-cgi/l/email-protection link,
+// which crawlers report as a sitewide broken link.
+interface Props {
+  class?: string;
+  label?: string;
+}
+const { class: className, label } = Astro.props;
+const encoded = btoa('murugu2001@gmail.com');
+---
+<a data-email={encoded} data-label={label} class={className}>{label ?? 'email (enable JavaScript to see it)'}</a>
+<script>
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('a[data-email]')) {
+    const email = atob(a.dataset.email!);
+    a.href = `mailto:${email}`;
+    if (!a.dataset.label) a.textContent = email;
+  }
+</script>
