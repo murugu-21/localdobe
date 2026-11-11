@@ -43,13 +43,13 @@ export const toolGroups: ToolGroup[] = [
       {
         href: '/rotate-pdf/',
         name: 'Rotate PDF',
-        desc: 'Fix sideways or upside-down pages — rotation is detected automatically.',
+        desc: 'Fix sideways or upside-down pages. The tool detects the rotation for you.',
         icon: '<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>',
       },
       {
         href: '/compress-pdf/',
         name: 'Compress PDF',
-        desc: 'Shrink file size with a real compression engine that runs in your browser.',
+        desc: 'Shrink file size with pdfcpu, compiled to WebAssembly and run in your browser.',
         icon: '<path d="m14 10 7-7"/><path d="M20 10h-6V4"/><path d="m3 21 7-7"/><path d="M4 14h6v6"/>',
       },
     ],
@@ -95,7 +95,7 @@ export const toolGroups: ToolGroup[] = [
       {
         href: '/watermark-pdf/',
         name: 'Watermark & Stamp',
-        desc: 'Add text or image watermarks and stamps — or remove them.',
+        desc: 'Add text or image watermarks and stamps, or remove them.',
         icon: '<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
       },
     ],
@@ -106,7 +106,7 @@ export const toolGroups: ToolGroup[] = [
       {
         href: '/protect-pdf/',
         name: 'Protect PDF',
-        desc: 'Encrypt a PDF with AES-256 — the password never leaves your device.',
+        desc: 'Encrypt a PDF with AES-256. The password never leaves your device.',
         icon: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
       },
       {
@@ -118,13 +118,13 @@ export const toolGroups: ToolGroup[] = [
       {
         href: '/validate-pdf-signature/',
         name: 'Check Signatures',
-        desc: "Validate a PDF’s digital signature and inspect the evidence.",
+        desc: "Validate a PDF's digital signature and inspect the evidence.",
         icon: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
       },
       {
         href: '/pdf-privacy-check/',
         name: 'PDF Privacy Check',
-        desc: 'See what a PDF reveals — metadata, scripts, hidden revisions — before you share it.',
+        desc: 'See the metadata, scripts, and hidden revisions a PDF carries before you share it.',
         icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><circle cx="11" cy="15" r="2.5"/><path d="m13 17 2.5 2.5"/>',
       },
     ],

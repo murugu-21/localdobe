@@ -1,46 +1,46 @@
 ---
 title: 'How to compress a PDF for email without losing quality'
-description: "Email attachment limits got you? Compress your PDF locally — no upload, no quality loss, no watermark. Here’s how it works."
+description: 'Email attachment limit too small? Compress your PDF in your browser with no upload, no quality loss, and no watermark. What the tool removes and why.'
 pubDate: 2026-06-23
 tags: ['compress', 'how-to', 'privacy']
 ---
 
-You've attached the file, hit send, and gotten the bounce-back: attachment too large. Most email providers cap attachments somewhere between 20 and 25 MB, and it doesn't take much — a scanned packet, an exported report with embedded charts, a form that's been through a few rounds of print-scan-sign — to blow past that. The instinctive fix is to search "compress PDF," which mostly returns sites that ask you to upload the exact document you were trying to avoid emailing insecurely in the first place, which is a strange trade.
-
-Here's how to compress a PDF for email without that trade-off, and what's actually happening to your file when you do.
+You attach the file, hit send, and get the bounce: attachment too large. Most email providers cap attachments at 20 to 25 MB. A scanned packet, a report with embedded charts, or a form that went through a few rounds of print, scan, and sign can go over that limit. Searching "compress PDF" mostly turns up sites that want you to upload the same document you were trying to send carefully. You can compress it in your browser instead, without the upload and without blurring anything.
 
 ## How to compress a PDF
 
 On the [compress PDF tool](/compress-pdf/):
 
 1. Drop your PDF into the upload box, or click it to browse your device.
-2. Pick a compression level — Light, Balanced, or Maximum.
+2. Pick a compression level: Light, Balanced, or Maximum.
 3. Click **Compress PDF** and download the smaller file.
 
-The first time you use the tool in a session, your browser downloads a small compression engine (a few megabytes) and caches it — after that, compression starts instantly, even if you go offline. For the full mechanics of why some PDFs shrink dramatically and others barely move, see our companion post on [PDF compression explained](/blog/pdf-compression-explained/).
+The first time you compress, your browser downloads the compression engine (a few megabytes compressed) and caches it. After that, compression starts right away, even offline. For why some PDFs shrink a lot and others barely move, see [PDF compression explained](/blog/pdf-compression-explained/).
 
-## What "no quality loss" actually means here
+## What "no quality loss" means here
 
-This is the detail worth understanding before you compress anything you care about: localdobe's compression engine doesn't recompress your images. A lot of "PDF compressors" get their size reduction by degrading embedded photos — lowering resolution or applying lossy JPEG compression more aggressively — which is exactly why compressed PDFs from some tools come back looking noticeably blurrier. That's a real quality trade-off, even if it's not always disclosed.
+The Light, Balanced, and Maximum presets don't recompress your images. Many PDF compressors get their savings by lowering image resolution or applying harsher JPEG compression. That's why files from some tools come back visibly blurrier, and the tools don't always say so.
 
-Instead, this tool removes redundancy: duplicate font subsets that got embedded more than once, unused objects left behind by whatever software generated the original PDF, and repeated content streams that store the same data multiple times. None of that touches how your pages actually look. The visual content — text, images, vector graphics — comes out identical; what shrinks is the bloat around it. That's still true for the Light, Balanced and Maximum presets. If you *want* the lossy trade-off because the attachment is a stack of phone scans, the Shrink images preset does it deliberately and transparently: images drawn above 225 dpi are resampled to 150 dpi and photos are re-encoded as JPEG, while text, vector graphics and black-and-white scans are left untouched.
+These presets remove redundancy instead. That means font subsets embedded more than once, unused objects left behind by the program that made the PDF, and content streams that store the same data several times. None of it changes how your pages look. Text, images, and vector graphics come out identical, and only the overhead around them shrinks.
 
-The practical consequence is an honest one: how much a given file shrinks depends entirely on how much redundancy it started with. A PDF exported cleanly from a single well-behaved tool might already be lean and barely shrink at all. A PDF that's been edited, merged, and re-saved several times by different programs — each leaving its own duplicate fonts and dead objects behind — can often shrink by 20–70%. If your file doesn't compress much, that's not the tool failing; it usually means the file was already reasonably efficient.
+If you want the lossy trade-off because the attachment is a stack of phone scans, pick the **Shrink images** preset. It resamples images drawn above 225 dpi down to 150 dpi and re-encodes photos as JPEG. It leaves text, vector graphics, and black-and-white scans untouched.
 
-## Why this runs on a real compression engine, not a JavaScript approximation
+How much a file shrinks depends on how much redundancy it started with. A PDF exported once from a well-behaved program may already be lean and barely shrink. A PDF that several programs have edited, merged, and re-saved, each leaving duplicate fonts and dead objects behind, can often shrink by 20 to 70%. If your file barely shrinks, the tool hasn't failed. The file was already efficient.
 
-The engine behind this tool is a mature, open-source PDF processing library that runs directly inside your browser tab. It's the same category of professional-grade PDF software used by developers everywhere — not a lightweight reimplementation cutting corners. Modern browsers can run genuinely capable software like this at near-native speed, which is a relatively recent capability. If you're curious how that works under the hood, see our post on [how WebAssembly turns your browser into a PDF powerhouse](/blog/webassembly-pdf-tools/).
+## The compression engine is pdfcpu, compiled to WebAssembly
 
-Running that engine locally instead of on a server means the document you're trying to shrink — often precisely because it's sensitive enough to be worth emailing carefully — never has to leave your device to get processed. There's no upload queue, no server-side temp file, and nothing to clean up afterward on someone else's infrastructure.
+The engine is pdfcpu, an open-source PDF processing library written in Go. localdobe compiles it to WebAssembly so it runs inside your browser tab. It's the full library, not a reduced JavaScript rewrite. Browsers can now run compiled code like this at close to native speed. Our post on [how WebAssembly turns your browser into a PDF powerhouse](/blog/webassembly-pdf-tools/) explains how.
 
-## A few tips for getting under the limit
+Because the engine runs locally, the document never leaves your device to be processed. That matters when the file is sensitive enough that you were careful about emailing it. There's no upload queue, no temp file on a server, and nothing left behind on someone else's infrastructure.
 
-If Balanced compression doesn't get you under your email provider's cap, a few things to try before giving up and using a file-sharing link instead:
+## How to get under the email size limit
 
-- **Try Maximum compression.** It works harder to deduplicate objects and strip unused data, at the cost of slightly longer processing time.
-- **Check for embedded scanned images.** If your PDF is mostly scanned pages saved as high-resolution images, no redundancy-based compressor will shrink it dramatically — the size is coming from genuine image data, not bloat. In that case, splitting the document and sending the relevant pages (see our guide on [extracting specific pages from a PDF](/blog/extract-pages-from-pdf/)) may be more effective than compressing the whole thing.
-- **Merge fewer, cleaner files.** If you're attaching several documents merged into one PDF, merging them with a clean tool before compressing avoids inheriting bloat from whatever produced each original.
+If Balanced doesn't get the file under your provider's cap, try these before you fall back to a file-sharing link:
 
-## The honest version of "free compression"
+- **Try Maximum compression.** It deduplicates more objects and strips more unused data, and takes slightly longer.
+- **Check for scanned pages.** If the PDF is mostly scans saved as high-resolution images, no redundancy-based preset will shrink it much, because the size comes from the image data itself. Try **Shrink images**, or send only the pages that matter. Our guide on [extracting specific pages from a PDF](/blog/extract-pages-from-pdf/) shows how.
+- **Merge from clean files.** If you're attaching several documents combined into one PDF, merge them with a clean tool before compressing. That avoids inheriting bloat from whatever produced each original.
 
-A tool that tells you your file barely shrank is more useful, long-term, than one that always claims a big win — even when the "win" came from quietly degrading your images. Compression that works on redundancy rather than image quality gives you a predictable guarantee: what comes out looks exactly like what went in, just with less wasted structure inside the file. And because the whole thing runs on your own device, there's no upload step standing between you and the smaller file you actually need.
+## Free compression that reports what it did
+
+A tool that tells you your file barely shrank is more useful than one that always reports a big win, especially when the win came from degrading your images without saying so. The lossless presets give you a guarantee you can rely on. What comes out looks exactly like what went in, with less wasted structure inside the file. And because it all runs on your device, no upload stands between you and the smaller file.

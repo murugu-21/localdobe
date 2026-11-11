@@ -1,57 +1,53 @@
 ---
 import Base from '../layouts/Base.astro';
 import { aboutJsonLd } from '../lib/seo';
-const description = "localdobe is a set of free PDF tools that run entirely in your browser — no uploads, no watermarks, no signup. Here’s why it exists and how it works.";
+const description = "localdobe is a set of free PDF tools that run in your browser, with no uploads, no watermarks, and no signup. Why it exists and how it works.";
 import EmailLink from '../components/astro/EmailLink.astro';
 ---
-<Base title="About localdobe — free, private PDF tools" {description} canonicalPath="/about"
+<Base title="About localdobe | Free, private PDF tools" {description} canonicalPath="/about"
   jsonLd={[aboutJsonLd(description)]}>
   <article class="prose prose-slate mx-auto max-w-3xl px-4 pt-12 dark:prose-invert">
     <h1>About localdobe</h1>
     <p>
-      localdobe is a small collection of PDF tools — merge, split, compress, edit,
-      watermark, protect, unlock, and signature validation — that all run locally in your
-      browser. No file you work with ever touches a server.
+      localdobe is a small collection of PDF tools that run locally in your browser: merge,
+      split, compress, edit, watermark, protect, unlock, and signature validation. The files
+      you work with never touch a server.
     </p>
     <h2>Why this exists</h2>
     <p>
-      Working with PDFs has long meant choosing between two compromises. You could
-      install a heavyweight desktop suite — a multi-gigabyte download with update
-      prompts, bundled extras, and the features you actually need locked behind a
-      subscription. Or you could use a “free” online tool that requires uploading your
-      document — often a contract, a bank statement, a medical form — to a server you
-      know nothing about, with retention policies you’ll never read, plus paywalls,
-      watermarks, and page caps for good measure.
+      Working with PDFs used to mean picking one of two compromises. You could install a
+      desktop suite, a multi-gigabyte download with update prompts, bundled extras, and the
+      features you need locked behind a subscription. Or you could use a "free" online tool
+      that makes you upload the document, often a contract, a bank statement, or a medical
+      form, to a server you know nothing about. That server has a retention policy you will
+      never read, and the tool adds paywalls, watermarks, and page caps on top.
     </p>
     <p>
-      localdobe removes the choice: there’s nothing to install <em>and</em> nothing to
-      upload. Modern browsers can do this work themselves, so localdobe just does the
-      work on your machine instead of asking you to trust ours — free, with no watermarks
-      and no account.
+      localdobe has nothing to install <em>and</em> nothing to upload. Modern browsers can
+      do this work themselves, so localdobe does it on your machine instead of asking you to
+      trust ours. It is free, with no watermarks and no account.
     </p>
     <h2>The tech</h2>
     <p>
-      The tools are built on trusted, open-source PDF software that runs directly inside
-      your browser tab, the same kind of professional PDF technology used by developers
-      everywhere — one library handles document assembly like merging and page
-      manipulation, another powers compression, encryption, and watermarking, and a third
-      renders pages so you can preview and edit them. None of it requires a plugin, an
-      account, or a network round-trip for your file data. If you’re curious about the
-      details, our <a href="/blog/webassembly-pdf-tools/">blog post on the technology behind
-      it</a> goes deeper.
+      The tools are built on open-source PDF libraries that run inside your browser tab.
+      pdf-lib handles document assembly such as merging, splitting, and rotating pages.
+      pdfcpu, compiled to WebAssembly, handles compression, encryption, and watermarking.
+      pdf.js renders pages so you can preview and edit them. None of it needs a plugin, an
+      account, or a network round-trip for your file data. Our <a href="/blog/webassembly-pdf-tools/">blog
+      post on the technology behind it</a> goes into the details.
     </p>
     <h2>Being honest about it</h2>
     <p>
-      We’d rather you understand how this works than just trust a badge that says
-      “private.” Read the <a href="/privacy/">privacy page</a> for the specifics on what
-      does and doesn’t leave your device, or check the <a href="/blog/">blog</a> for
+      We would rather you understand how this works than trust a badge that says
+      "private." Read the <a href="/privacy/">privacy page</a> for the specifics on what
+      does and doesn't leave your device, or check the <a href="/blog/">blog</a> for
       deeper dives into individual tools.
     </p>
     <h2>Open source</h2>
     <p>
-      Trust shouldn’t rely on our word alone, so localdobe is fully open source. All of the
-      code — under the permissive MIT License — is published in a public repository you can
-      read, audit, or fork:{" "}
+      You shouldn't have to take our word for it, so localdobe is open source. All of the
+      code is published under the MIT License in a public repository you can read, audit,
+      or fork:{" "}
       <a href="https://github.com/murugu-21/localdobe" class="font-medium text-accent underline underline-offset-2 hover:text-ink">
         github.com/murugu-21/localdobe
       </a>
@@ -60,26 +56,26 @@ import EmailLink from '../components/astro/EmailLink.astro';
     </p>
     <h2>Get in touch</h2>
     <p>
-      There’s no account system and no support portal — if a tool mishandles one of your
-      files, a result looks wrong, or there’s a tool you wish existed, email{" "}
+      There is no account system and no support portal. If a tool mishandles one of your
+      files, a result looks wrong, or you want a tool that doesn't exist yet, email{" "}
       <EmailLink class="font-medium text-accent underline underline-offset-2 hover:text-ink" />
-      . Bug reports are just as welcome on the{" "}
+      . Bug reports are also welcome on the{" "}
       <a href="https://github.com/murugu-21/localdobe/issues">GitHub issue tracker</a>, which
-      is the better place for anything worth discussing in public. Since files are never
-      uploaded, we can’t look at yours to debug a problem — describing what the document
-      contains and which step failed is what helps most.
+      is the better place for anything worth discussing in public. Because files are never
+      uploaded, we can't look at yours to debug a problem. Tell us what the document
+      contains and which step failed.
     </p>
     <h2>Support localdobe</h2>
     <p>
       There are no ads, no trackers on your files, no paid tier, and no plan to add one.
-      Because nothing is uploaded, there’s no server bill to cover either — just a domain
-      renewal and the hours that go into building and maintaining the tools. If localdobe
+      Because nothing is uploaded, there is no server bill to cover either. The costs are a
+      domain renewal and the hours that go into building and maintaining the tools. If localdobe
       saved you a bloated download or a risky upload, you can chip in:{" "}
       <a href="https://github.com/sponsors/murugu-21" class="font-medium text-sponsor underline underline-offset-2 hover:text-ink" target="_blank" rel="noopener">
         github.com/sponsors/murugu-21
       </a>
-      . Sponsoring never unlocks anything — every tool stays free for everyone, sponsor or
-      not. Starring or sharing the repo helps just as much.
+      . Sponsoring never unlocks anything. Every tool stays free for everyone, sponsor or
+      not. Starring or sharing the repo helps as much.
     </p>
   </article>
 </Base>

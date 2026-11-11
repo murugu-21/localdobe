@@ -1,62 +1,62 @@
 ---
 title: 'Split PDF into separate pages: free, no upload'
-description: 'Split a PDF into separate pages or extract a range of pages for free — no upload, no watermark, no signup. Everything runs locally in your browser.'
+description: 'Split a PDF into separate pages or extract a range of pages for free, with no upload, no watermark, and no signup. It all runs in your browser.'
 pubDate: 2026-06-19
 tags: ['split', 'how-to', 'privacy']
 faq:
   - q: 'How do I split a PDF into separate pages?'
-    a: 'Open the split PDF tool, drop your PDF into the box (or click to browse), then tap the page thumbnails you want or type a range like 1-3, 5, 7-. Hit Split PDF and the extracted pages download straight to your device — no upload required.'
+    a: 'Open the split PDF tool and drop your PDF into the box, or click to browse. Tap the page thumbnails you want, or type a range like 1-3, 5, 7-. Click the button below your selection and the pages download to your device. Nothing is uploaded.'
   - q: 'Can I split a PDF without uploading it?'
-    a: 'Yes. The split happens entirely in your browser using local rendering — your file never leaves your device, and nothing is transmitted, logged, or stored on a server.'
+    a: 'Yes. The split runs in your browser, so your file never leaves your device and no server receives, logs, or stores it.'
   - q: 'Is splitting a PDF free and watermark-free?'
-    a: 'Yes — free with no watermark, no page limits, and no signup. Because your own device does the work, there is no per-page cost to pass on.'
+    a: 'Yes. There is no watermark, no page limit, and no signup. Your own device does the work, so there is no per-page server cost to pass on.'
   - q: 'What page ranges can I extract?'
     a: 'Any pages you want, using the same syntax as a print dialog: 1-3 for a range, 5, 9, 14 for separate pages, 7- for page 7 through the end, and combinations like 1-3, 5, 7-. You can also split every page into its own PDF.'
 ---
 
-A 40-page scanned contract lands in your inbox and you need page 12 to send to your accountant. Or a school sends home a single PDF packet and you need to print just the permission slip on page 7. Splitting a PDF — pulling out one page, a range of pages, or breaking the whole thing into individual files — is one of those tasks that feels like it should take five seconds, but most "free" splitter sites turn it into an upload, a wait, and often a paywall once you hit more than a couple of pages.
+A 40-page scanned contract lands in your inbox and you need page 12 for your accountant. A school sends home one PDF packet and you need to print the permission slip on page 7. Splitting a PDF, whether you pull out one page, a range, or every page as its own file, should take seconds. Most "free" splitter sites turn it into an upload, a wait, and often a paywall once you pass a few pages.
 
-There's no technical reason for any of that. A PDF's page structure is just data your browser can already read — that's how it renders the preview you're looking at. This post covers how to split a PDF into separate pages without uploading it anywhere, plus a few tips on page-range syntax that make the job faster.
+None of that is technically necessary. Your browser already reads the PDF's page structure to render the preview you're looking at. This post shows how to split a PDF into separate pages without uploading it, plus page-range syntax that speeds up the job.
 
-> **Try it:** [use the split PDF tool](/split-pdf/) to split a PDF into separate pages — free, no upload, and no watermark.
+> **Try it:** [use the split PDF tool](/split-pdf/) to split a PDF into separate pages for free, with no upload and no watermark.
 
 ## How to split a PDF
 
-Head to the [split PDF tool](/split-pdf/) and:
+On the [split PDF tool](/split-pdf/):
 
 1. Drop your PDF into the upload box, or click it to browse your device.
-2. Click the thumbnails of the pages you want, or type a range directly — something like `1-3, 5, 7-` selects pages 1 through 3, page 5, and page 7 through the end.
-3. Click **Split PDF** and the result downloads straight to your device.
+2. Click the thumbnails of the pages you want on the **Select pages** tab, or type a range on the **Type ranges** tab. For example, `1-3, 5, 7-` selects pages 1 through 3, page 5, and page 7 through the end.
+3. Click the button below your selection, such as **Extract 3 pages into 1 PDF**, and the result downloads to your device.
 
-If you need every page as its own file instead of a single extracted range, choose "Every page as its own PDF." You'll get a zip file with one PDF per page, generated in the same local step.
+To get every page as its own file, open the **Split all** tab. You get a zip with one PDF per page, built in the same local step.
 
 ## Page-range syntax that saves time
 
-Typing individual page numbers works for small selections, but ranges are faster once a document gets long:
+Typing single page numbers works for a short selection. Ranges are faster once a document gets long:
 
-- `1-3` grabs pages one through three.
-- `5, 9, 14` grabs three separate, non-adjacent pages.
-- `7-` grabs page seven through the last page, without needing to know the total page count.
-- Combine them: `1-3, 5, 7-` does all three at once in a single split.
+- `1-3` selects pages one through three.
+- `5, 9, 14` selects three separate pages.
+- `7-` selects page seven through the last page, so you don't need the page count.
+- `1-3, 5, 7-` combines all three in one split.
 
-This mirrors the range syntax you'd expect from a print dialog, which makes it easy to remember — if you can describe the pages you want to a printer, you can describe them here.
+This is the range syntax of a print dialog. If you can tell a printer which pages you want, you can type them here.
 
 ## What happens to your pages when you split locally
 
-The split tool reads your PDF's structure directly in your browser using the same rendering technology Firefox uses to display PDFs natively, combined with logic that copies the specific pages you selected into a new, independent PDF file. Nothing about this process requires a server: your browser already has to parse the whole document just to show you the thumbnails to click on, so extracting a subset of pages is a local operation on data your machine already holds in memory.
+The split tool renders thumbnails with pdf.js, the PDF renderer built into Firefox, and copies the pages you select into a new, independent PDF with pdf-lib. Neither step needs a server. Your browser already parses the whole document to draw the thumbnails, so extracting a subset of pages works on data your machine already holds in memory.
 
-That matters more than it might seem. When you upload a 40-page document to split out one page, most online tools receive — and briefly store — the entire file, including the 39 pages you had no intention of sharing. If that document is a signed lease, a medical intake form, or a set of tax records, the other 39 pages are exposed for no reason connected to what you actually needed to do. Splitting locally means only the page you selected ever exists outside your device, because nothing left your device in the first place.
+That matters more than it might seem. When you upload a 40-page document to split out one page, most online tools receive and briefly store the entire file, including the 39 pages you never meant to share. If the document is a signed lease, a medical intake form, or a set of tax records, those 39 pages are exposed for no reason. When you split locally, only the page you selected ends up in a new file, and nothing leaves your device.
 
-The output is also lossless. Splitting doesn't re-render or recompress anything — it copies the underlying page objects (text, images, vector graphics, fonts) exactly as they were, so extracted pages look pixel-for-pixel identical to the source.
+The output is also lossless. Splitting doesn't re-render or recompress anything. It copies the underlying page objects (text, images, vector graphics, fonts) as they are, so extracted pages look identical to the source.
 
-## When you actually want extraction, not splitting
+## When you want extraction, not splitting
 
-"Split" and "extract" get used interchangeably, but there's a useful distinction: splitting usually means breaking a whole document apart (often into one file per page), while extraction means pulling out a specific subset and leaving the rest behind. Both use the exact same range syntax and the exact same tool here — the difference is just which output option you pick. If you're mainly interested in the extraction side, with more examples of range syntax for tricky cases like extracting every other page or the last three pages of a long report, see our companion post on [how to extract specific pages from a PDF](/blog/extract-pages-from-pdf/).
+People use "split" and "extract" interchangeably, but the words differ in a useful way. Splitting usually means breaking a whole document apart, often into one file per page. Extraction means pulling out a subset and leaving the rest behind. Both use the same range syntax and the same tool here. Only the output option changes. For more range examples, such as every other page or the last three pages of a long report, see our companion post on [how to extract specific pages from a PDF](/blog/extract-pages-from-pdf/).
 
-## Why "free" splitters often aren't as free as they look
+## Why "free" splitters often aren't free
 
-Plenty of splitter sites are genuinely free for a single small file, then introduce friction as soon as you need more: a five-page limit, a forced account creation, or a processing fee once your document crosses some threshold. That friction exists because those tools are paying for server compute and storage on every file you send them — the incentive to monetize increases with your usage. A browser-based splitter has essentially no marginal cost per page, because your own device is doing the work, which is why there's no reason to gate the feature behind a limit or a signup wall here.
+Many splitter sites are free for one small file, then add friction as you need more: a five-page limit, a required account, or a fee once your document crosses some size. They do this because they pay for server compute and storage on every file you send, so their cost grows with your usage. A browser-based splitter costs almost nothing per page because your device does the work. That is why this tool has no limit or signup wall.
 
 ## The bigger picture
 
-Splitting is a small, mundane task, but it's representative of a broader pattern in PDF tooling: most operations people reach for — merging, compressing, watermarking, signing — can be done with well-understood libraries running directly in a browser tab, without ever needing a server in the loop. The next time a document needs to be pulled apart, you shouldn't have to hand the whole thing over just to get a few pages back out.
+Splitting is a small task, but it follows a broader pattern. Most PDF operations people reach for, including merging, compressing, watermarking, and signing, run on well-tested libraries inside a browser tab, with no server involved. You shouldn't have to hand over a whole document to get a few pages out of it.

@@ -3,17 +3,17 @@ import Base from '../layouts/Base.astro';
 const description = 'localdobe processes every PDF in your browser, so files never reach a server. This policy lists the data that does exist: logs, analytics, local storage.';
 import EmailLink from '../components/astro/EmailLink.astro';
 ---
-<Base title="Privacy Policy — localdobe" {description} canonicalPath="/privacy">
+<Base title="Privacy Policy | localdobe" {description} canonicalPath="/privacy">
   <article class="prose prose-slate mx-auto max-w-3xl px-4 pt-12 dark:prose-invert">
     <h1>Privacy Policy</h1>
     <p><em>Last updated: September 13, 2026</em></p>
     <p>
       The short version: <strong>your files never leave your device.</strong> Every tool on
-      localdobe — merge, split, compress, edit, watermark, protect, unlock, and signature
-      validation — runs entirely in your browser. When you
-      drop a PDF into a tool, it’s read into memory on your machine, processed there, and
-      handed back to you as a download. At no point does your file — or any data derived
-      from its contents — travel over the network to us or anyone else.
+      localdobe runs entirely in your browser, including merge, split, compress, edit,
+      watermark, protect, unlock, and signature validation. When you drop a PDF into a tool,
+      your browser reads it into memory on your machine, processes it there, and hands it
+      back to you as a download. At no point does your file, or any data derived from its
+      contents, travel over the network to us or anyone else.
     </p>
     <p>
       The rest of this page describes, completely, the data that <em>does</em> exist when
@@ -23,96 +23,97 @@ import EmailLink from '../components/astro/EmailLink.astro';
 
     <h2>1. Your files</h2>
     <p>
-      Files you process with localdobe’s tools are opened in your browser’s memory,
-      transformed on your device, and offered back as a download. They are never uploaded,
-      never logged, never cached on a server, and never seen by us. Passwords you enter in
-      the Protect and Unlock tools are used only inside your browser’s memory for the
+      Your browser opens the files you process with localdobe's tools in its own memory,
+      transforms them on your device, and offers them back as a download. They are never
+      uploaded, never logged, never cached on a server, and never seen by us. Passwords you
+      enter in the Protect and Unlock tools stay inside your browser's memory for the
       encryption or decryption operation and are likewise never transmitted or stored.
       After the page has loaded a tool once, most operations work with your network
-      disconnected — the clearest proof that processing is local.
+      disconnected. That is the clearest proof that processing is local.
     </p>
 
     <h2>2. Hosting and server logs (Cloudflare)</h2>
     <p>
-      The static site — HTML, CSS, JavaScript, fonts, and the files the tools
-      use — is served by <a href="https://www.cloudflare.com/">Cloudflare</a>. Like any
-      content delivery network, Cloudflare’s edge may process and briefly log standard HTTP
-      request metadata: the URL requested, your IP address, user-agent string, referrer,
-      and timestamp. This covers <em>which pages and assets were requested</em> — never the
-      contents of any file you process, because your files are not part of that traffic.
-      Cloudflare processes this data as described in
+      <a href="https://www.cloudflare.com/">Cloudflare</a> serves the static site: HTML, CSS,
+      JavaScript, fonts, and the files the tools use. Like any content delivery network,
+      Cloudflare's edge may process and briefly log standard HTTP request metadata: the URL
+      requested, your IP address, user-agent string, referrer, and timestamp. This covers
+      <em>which pages and assets were requested</em>. It never covers the contents of any
+      file you process, because your files are not part of that traffic. Cloudflare
+      processes this data as described in
       the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a>.
     </p>
 
-    <h2>3. Analytics (Cloudflare Web Analytics — cookieless)</h2>
+    <h2>3. Analytics (Cloudflare Web Analytics, cookieless)</h2>
     <p>
       We use <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web
-      Analytics</a> to understand aggregate site usage — which pages are visited and how fast they load.
-      We chose it because it is one of the least invasive analytics products available:
+      Analytics</a> to understand aggregate site usage, meaning which pages are visited and
+      how fast they load. We chose it because it is one of the least invasive analytics
+      products available:
     </p>
     <ul>
       <li>it sets <strong>no cookies</strong> and uses no localStorage;</li>
       <li>it does <strong>not fingerprint</strong> your device or track you across sites;</li>
       <li>it collects page-view events only: the page URL, referrer, browser and device
         type, country-level location, and performance timings;</li>
-      <li>it never sees your files or anything you do inside a tool — it has no access to
+      <li>it never sees your files or anything you do inside a tool, and it has no access to
         file names, file contents, or tool inputs.</li>
     </ul>
     <p>
-      This works via a small script served from <code>cloudflareinsights.com</code>. If you
-      block it with an ad-blocker or a browser like Brave, every tool on this site continues
-      to work exactly the same — we think that’s how it should be. Analytics data is
-      processed by Cloudflare under
+      A small script served from <code>cloudflareinsights.com</code> does this work. If you
+      block it with an ad-blocker or a browser like Brave, every tool on this site keeps
+      working the same way, and we think that is how it should be. Cloudflare processes
+      analytics data under
       the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a>.
     </p>
 
     <h2>4. Product analytics and session replays (PostHog)</h2>
     <p>
-      We use <a href="https://posthog.com/">PostHog</a> for two jobs: product analytics —
-      seeing which tools people use and where they get stuck, for example how many visitors
-      who open Compress PDF actually download a result, and which errors they hit on the
-      way — and session replays, which show how the interface is actually used (where
-      people click, how far they scroll, and where the UI confuses them). Replays are what
-      make it possible to work out <em>why</em> a tool went wrong for someone rather than
-      just counting that it did.
+      We use <a href="https://posthog.com/">PostHog</a> for two jobs. The first is product
+      analytics: seeing which tools people use and where they get stuck, for example how
+      many visitors who open Compress PDF download a result, and which errors they hit on
+      the way. The second is session replays, which show how people use the interface
+      (where they click, how far they scroll, and where the UI confuses them). Replays let
+      us work out <em>why</em> a tool went wrong for someone, rather than only counting that
+      it did.
     </p>
     <p>
       Product events record the tool being used, the step reached, and coarse measurements
       of the work: the number of files or pages, file sizes in bytes, how long the operation
       took, and which options (compression preset, page size, split mode) were selected.
-      Replays record interaction data — clicks, scrolls, mouse movement, page URLs, and
+      Replays record interaction data: clicks, scrolls, mouse movement, page URLs, and
       browser and device type.
     </p>
     <ul>
       <li><strong>Nothing about your documents is included.</strong> Events never carry file
-        names, file contents, page text, or passwords. Error messages are scrubbed of
-        anything resembling a file name before they are sent. Replays follow the same rule:
-        the parts of a tool that show your document — file names, rendered pages and
-        images, document text, signature details — are replaced with masked placeholders
-        before the recording is sent, and form inputs are masked by default. The tool’s own
+        names, file contents, page text, or passwords. We scrub error messages of anything
+        resembling a file name before they are sent. Replays follow the same rule. The parts
+        of a tool that show your document, such as file names, rendered pages and images,
+        document text, and signature details, are replaced with masked placeholders before
+        the recording is sent, and form inputs are masked by default. The tool's own
         controls and options (buttons, sliders, page counts and sizes) stay visible, because
-        replays help us see how the interface is actually used. A replay never contains file
+        replays help us see how people use the interface. A replay never contains file
         names, document text, rendered pages, or anything you type into a tool (passwords
         included).</li>
       <li><strong>Cookies identify a session, not a person.</strong> PostHog stores a random
         identifier in a first-party cookie and in <code>localStorage</code>. That identifier
-        is what lets the events and a replay from one visit be stitched into a single
-        session. It is not a profile: person profiles are disabled, we never
+        lets the events and a replay from one visit be joined into a single session. It is
+        not a profile: person profiles are disabled, we never
         call <code>identify()</code>, and there are no accounts to link it to. It is not
         used for advertising and is not shared with anyone else.</li>
       <li><strong>Blocking it changes nothing.</strong> If an ad-blocker stops the PostHog
-        script, every tool keeps working exactly the same.</li>
-      <li><strong>It is served from our own subdomain.</strong> To keep these measurements
-        from being skewed by ad-blockers, the PostHog script and its events go
-        through <code>e.localdobe.com</code>, which forwards to PostHog. We mention it because it
-        means the traffic is not obviously PostHog’s if you inspect it yourself — the data
-        collected is exactly what is listed above, and no more.</li>
+        script, every tool keeps working the same way.</li>
+      <li><strong>It is served from our own subdomain.</strong> To keep ad-blockers from
+        skewing these measurements, the PostHog script and its events go
+        through <code>e.localdobe.com</code>, which forwards to PostHog. We mention it
+        because, if you inspect the traffic yourself, it is not obviously PostHog's. The
+        data collected is exactly what is listed above, and no more.</li>
     </ul>
     <p>
-      This data is processed by PostHog under
+      PostHog processes this data under
       the <a href="https://posthog.com/privacy">PostHog Privacy Policy</a>. You can stop it
-      at any time with an ad-blocker, or clear PostHog’s cookie and
-      its <code>localStorage</code> entry from your browser’s site-data settings.
+      at any time with an ad-blocker, or clear PostHog's cookie and
+      its <code>localStorage</code> entry from your browser's site-data settings.
     </p>
 
     <h2>5. Data stored on your device</h2>
@@ -120,67 +121,67 @@ import EmailLink from '../components/astro/EmailLink.astro';
       localdobe stores a small amount of data <em>in your browser, on your device</em>:
     </p>
     <ul>
-      <li><strong>Theme preference</strong> — if you toggle dark mode, your choice is kept
+      <li><strong>Theme preference.</strong> If you toggle dark mode, your choice is kept
         in <code>localStorage</code> so the site remembers it. It never leaves your device.</li>
-      <li><strong>Offline caches</strong> — a service worker caches the site’s pages and
+      <li><strong>Offline caches.</strong> A service worker caches the site's pages and
         engines so the tools work offline and load faster. This is standard browser cache
         storage, and it never leaves your device.</li>
-      <li><strong>PostHog’s session identifier</strong> — the random id described in
-        section 4, kept in a cookie and <code>localStorage</code> and sent to PostHog with
-        analytics events and replays so they belong to the same session.</li>
+      <li><strong>PostHog's session identifier.</strong> This is the random id described in
+        section 4. It is kept in a cookie and <code>localStorage</code> and sent to PostHog
+        with analytics events and replays so they belong to the same session.</li>
     </ul>
     <p>
-      You can remove all of it at any time through your browser’s site-data settings
-      (usually under “Cookies and site data” → localdobe.com → clear), which fully resets
+      You can remove all of it at any time through your browser's site-data settings
+      (usually under "Cookies and site data" → localdobe.com → clear), which fully resets
       the site.
     </p>
 
-    <h2>6. What we don’t collect</h2>
+    <h2>6. What we don't collect</h2>
     <p>
       We have no accounts, no sign-ups, and no way to associate site usage with a real-world
       identity. We run no advertising and never sell or share data. The only cookie the site
-      sets is the first-party PostHog session identifier described in section 4 — there are
+      sets is the first-party PostHog session identifier described in section 4. There are
       no advertising cookies, no cross-site tracking cookies, and no cookies of our own. We
       verified this in a real browser: loading the site sets no cookies other than
-      PostHog’s.
+      PostHog's.
     </p>
 
     <h2>7. Your rights</h2>
     <p>
       Because localdobe itself stores no personal data about you, there is nothing for us to
-      access, correct, export, or delete on request — the data described in sections 2–4 is
-      processed by Cloudflare and PostHog, and requests concerning it can be directed to
-      them under their privacy policies. Data stored on your device (section 5) is under
-      your direct control through your browser and can be cleared at any time.
+      access, correct, export, or delete on request. Cloudflare and PostHog process the data
+      described in sections 2–4, and you can direct requests about it to them under their
+      privacy policies. Data stored on your device (section 5) is under your direct control
+      through your browser, and you can clear it at any time.
     </p>
 
     <h2>8. Children</h2>
     <p>
       This site provides document utilities and does not target children. We do not
-      knowingly collect personal information from anyone, children included — the site has
+      knowingly collect personal information from anyone, children included. The site has
       no mechanism to do so.
     </p>
 
     <h2>9. Changes to this policy</h2>
     <p>
-      If how the site works ever changes in a way that affects this page — a new analytics
-      tool, a new third party, anything that touches data — we will update this policy and
-      the “last updated” date above. The core promise will not change: your files are
-      processed on your device, full stop.
+      If how the site works ever changes in a way that affects this page, such as a new
+      analytics tool, a new third party, or anything else that touches data, we will update
+      this policy and the "last updated" date above. The core promise will not change. Your
+      files are processed on your device.
     </p>
 
     <h2>10. Contact</h2>
     <p>
-      Questions about this policy, or about anything on this site, can go to{" "}
+      Send questions about this policy, or about anything on this site, to{" "}
       <EmailLink class="font-medium text-accent underline underline-offset-2 hover:text-ink" />
       . In the same spirit as the rest of this page: that is a personal Gmail inbox, so an
-      email you send puts your address and whatever you write in it into Google’s hands
+      email you send puts your address and whatever you write in it into Google's hands
       under{" "}
-      <a href="https://policies.google.com/privacy">Google’s privacy policy</a> — writing to
-      us is the one part of using localdobe that isn’t local. We don’t add the address to any
-      mailing list, and there is no mailing list to add it to. Please don’t attach the
-      document a tool struggled with; we can’t debug your file and would rather not receive
-      it. A description of what it contains and which step failed is more useful anyway.
+      <a href="https://policies.google.com/privacy">Google's privacy policy</a>. Writing to
+      us is the one part of using localdobe that isn't local. We don't add the address to any
+      mailing list, and there is no mailing list to add it to. Please don't attach the
+      document a tool struggled with. We can't debug your file and would rather not receive
+      it. A description of what it contains and which step failed is more useful.
     </p>
   </article>
 </Base>

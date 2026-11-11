@@ -6,29 +6,29 @@ import CompressTool from '../components/tools/CompressTool';
 import { webAppJsonLd, faqJsonLd } from '../lib/seo';
 
 const faq = [
-  { q: 'Can I compress a PDF without losing quality?', a: 'Yes. The Light, Balanced and Maximum presets only remove redundancy (duplicate fonts, unused objects, repeated streams) and never recompress your images, so pages look identical. If your file is mostly scans or photos, pick Shrink images: it resamples over-resolved images to 150 dpi and re-encodes them, which is lossy. Photo-heavy files and phone-camera scans often shrink by 50–90%; scanner or fax output that is already a 200–300 dpi JPEG shrinks much less.' },
-  { q: 'Can I compress a PDF to a specific size?', a: 'Not to an exact byte count — results depend on the file’s contents. But Maximum gives you the smallest file, and PDFs with duplicated fonts, unused objects, or repeated content streams often drop by 20–70%, which is usually enough to get under an email or upload limit.' },
-  { q: 'Can I compress a PDF for email?', a: 'Yes. Run compression to shed the biggest overhead first — for most email providers that accept up to 20–25 MB, that’s enough. If the file is still too big, splitting it and sending the relevant pages can help.' },
-  { q: 'Why is the first compression slow?', a: 'Your browser downloads the compression engine once (a few MB compressed), then caches it. After that it starts instantly — even offline.' },
-  { q: 'Is my PDF uploaded?', a: 'No. The engine runs inside a Web Worker in your browser. Your file never touches a server.' },
+  { q: 'Can I compress a PDF without losing quality?', a: 'Yes. The Light, Balanced and Maximum presets remove redundancy (duplicate fonts, unused objects, repeated streams) and never recompress your images, so pages look identical. If your file is mostly scans or photos, pick Shrink images. It resamples over-resolved images to 150 dpi and re-encodes them, which is lossy. Photo-heavy files and phone-camera scans often shrink by 50–90%. Scanner or fax output that is already a 200–300 dpi JPEG shrinks much less.' },
+  { q: 'Can I compress a PDF to a specific size?', a: "Not to an exact byte count, because the result depends on what the file contains. Maximum gives you the smallest file. PDFs with duplicated fonts, unused objects, or repeated content streams often drop by 20–70%, which is usually enough to get under an email or upload limit." },
+  { q: 'Can I compress a PDF for email?', a: "Yes. Most email providers accept attachments up to 20–25 MB, and compression alone usually gets a file under that. If it is still too big, split it and send only the pages the recipient needs." },
+  { q: 'Why is the first compression slow?', a: 'Your browser downloads the compression engine once (a few MB compressed), then caches it. Later runs start immediately, even offline.' },
+  { q: 'Is my PDF uploaded?', a: 'No. The engine runs inside a Web Worker in your browser, and your file never goes to a server.' },
 ];
-const description = 'Reduce a PDF file size without losing quality — free, no upload, no watermark. A real compression engine that runs entirely on your device.';
+const description = 'Reduce a PDF file size without losing quality. Free, no upload, no watermark. The pdfcpu compression engine runs in your browser, on your device.';
 ---
-<Base title="Compress PDF — free, offline, no watermark | localdobe" {description} canonicalPath="/compress-pdf"
+<Base title="Compress PDF: free, offline, no watermark | localdobe" {description} canonicalPath="/compress-pdf"
   jsonLd={[webAppJsonLd('Compress PDF', '/compress-pdf', description), faqJsonLd(faq)]}>
-  <ToolPageShell h1="Compress a PDF" sub="Shrink your PDF with a real compression engine running in your browser.">
+  <ToolPageShell h1="Compress a PDF" sub="Shrink your PDF with the pdfcpu compression engine, running in your browser.">
     <CompressTool client:idle slot="tool" />
     <h2>How to compress a PDF</h2>
     <ol>
       <li>Drop your PDF into the box above (or click to browse).</li>
-      <li>Pick a compression level — Light, Balanced, or Maximum.</li>
+      <li>Pick a compression level. Light, Balanced, and Maximum are lossless. Shrink images is lossy.</li>
       <li>Click <strong>Compress PDF</strong> and download the smaller file.</li>
     </ol>
     <h2>How it works</h2>
-    <p>localdobe’s compression is built on trusted, battle-tested open-source PDF software — the same kind of professional PDF technology used by developers everywhere — running directly on your device instead of on a server. Instead of uploading your document for processing, that engine runs quietly in the background of your browser tab: no upload, no queue, no server round-trip. The first run downloads the compression engine once (a one-time download, cached after that); every run after that starts instantly, even offline. Curious exactly how a browser can do this? Read <a href="/blog/webassembly-pdf-tools/">WebAssembly: how your browser became a PDF powerhouse</a>.</p>
-    <p>The three lossless presets work by removing redundancy rather than recompressing images: duplicate fonts, unused objects, and repeated content streams are deduplicated and stripped out. The optional <strong>Shrink images</strong> preset adds what Ghostscript-style compressors do: it measures how large each image is actually drawn on the page, downsamples anything above 225 dpi to 150 dpi, and re-encodes photos as JPEG while keeping flat graphics lossless. Black-and-white scans, image masks and JPEG 2000 images are left alone. Want the full technical breakdown? Read <a href="/blog/pdf-compression-explained/">how PDF compression actually works</a>.</p>
+    <p>localdobe compresses with pdfcpu, an open-source PDF processor written in Go, compiled to WebAssembly. It runs in a Web Worker inside your browser tab, so your document is never uploaded and there is no server queue. The first run downloads the engine once and caches it. Every run after that starts immediately, even offline. For how a browser can run this kind of software, read <a href="/blog/webassembly-pdf-tools/">WebAssembly: how your browser became a PDF powerhouse</a>.</p>
+    <p>The three lossless presets remove redundancy and leave images as they are. They deduplicate fonts and repeated content streams and strip unused objects. The optional <strong>Shrink images</strong> preset does what Ghostscript-style compressors do. It measures the size each image is drawn at on the page, downsamples anything above 225 dpi to 150 dpi, and re-encodes photos as JPEG while keeping flat graphics lossless. It skips black-and-white scans, image masks, and JPEG 2000 images. For the full technical breakdown, read <a href="/blog/pdf-compression-explained/">how PDF compression works</a>.</p>
     <h2>Compress to a specific size</h2>
-    <p>Need your PDF under a particular limit — like an email or upload cap? Pick a target size and we’ll aim for it: <a href="/compress-pdf/to-100kb/">100 KB</a>, <a href="/compress-pdf/to-200kb/">200 KB</a>, <a href="/compress-pdf/to-500kb/">500 KB</a>, <a href="/compress-pdf/to-1mb/">1 MB</a>, <a href="/compress-pdf/to-2mb/">2 MB</a>, or <a href="/compress-pdf/to-5mb/">5 MB</a>.</p>
+    <p>If your PDF has to fit under an email or upload cap, pick a target size and we will aim for it: <a href="/compress-pdf/to-100kb/">100 KB</a>, <a href="/compress-pdf/to-200kb/">200 KB</a>, <a href="/compress-pdf/to-500kb/">500 KB</a>, <a href="/compress-pdf/to-1mb/">1 MB</a>, <a href="/compress-pdf/to-2mb/">2 MB</a>, or <a href="/compress-pdf/to-5mb/">5 MB</a>.</p>
     <Faq items={faq} />
   </ToolPageShell>
 </Base>

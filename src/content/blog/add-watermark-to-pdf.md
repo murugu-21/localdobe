@@ -1,48 +1,48 @@
 ---
-title: 'How to add a watermark or stamp to a PDF — free, offline'
-description: 'Add a text or image watermark or stamp to a PDF (or remove one) without uploading it anywhere. Free, local, and watermark-tool irony-free.'
+title: 'How to add a watermark or stamp to a PDF, free and offline'
+description: 'Add a text or image watermark or stamp to a PDF, or remove one, without uploading the file. Free, runs in your browser, and adds no branding of its own.'
 pubDate: 2026-07-27
 tags: ['watermark', 'how-to', 'privacy']
 ---
 
-Marking a document as "DRAFT," branding a report with a company logo, or stamping "APPROVED" across a signed agreement are all common reasons to add a watermark or stamp to a PDF. It's a simple operation, but it's worth understanding the difference between the two terms — they solve slightly different problems — and worth being honest about what removal can and can't do, since "remove watermark" is often bundled into the same tool.
+To add a watermark or stamp to a PDF, open the [watermark PDF tool](/watermark-pdf/), pick text or an image, set the opacity, and download the result. The file stays in your browser the whole time. The common reasons are a "DRAFT" label on a document under review, a company logo on a report, or "APPROVED" across a signed agreement. Below is the difference between a watermark and a stamp, the steps, and what removal can and can't undo, since "remove watermark" usually ships in the same tool.
 
-## Watermark vs. stamp: what's the actual difference
+## Watermark vs. stamp comes down to opacity
 
-In everyday use, the two words describe the same thing at different intensities:
+The two words describe the same mark at different strengths:
 
-- A **watermark** is faint and translucent — present enough to be noticed, but not so bold that it obscures the page. This is the right look for background branding like a company logo or a "DRAFT" label across a document that's still being reviewed.
-- A **stamp** is bold and fully opaque, made to be seen no matter what, like "APPROVED," "CONFIDENTIAL," or a review date stamped over an already-signed contract.
+- A **watermark** is faint and translucent. You notice it, but it doesn't hide the page. Use it for background branding, like a company logo or a "DRAFT" label on a document still in review.
+- A **stamp** is bold and fully opaque, meant to be seen on any page. Think "APPROVED", "CONFIDENTIAL", or a review date over a signed contract.
 
-You may see tools offer to place the mark "behind the page content" for a classic watermark. In practice that rarely works: most PDFs — scans, Word exports, anything printed from a browser — paint a solid background across the entire page, so anything placed underneath it is simply invisible. That's why this tool always draws the mark over the page and uses **opacity** to control how subtle it looks. A low opacity gives the faded watermark effect on every document; full opacity gives a stamp.
+Some tools offer to place the mark "behind the page content" for a classic watermark. That rarely works. Most PDFs, including scans, Word exports, and pages printed from a browser, paint a solid background across the whole page, and anything underneath it is invisible. So this tool always draws the mark over the page and uses **opacity** to control how subtle it looks. Low opacity gives a faded watermark on any document. Full opacity gives a stamp.
 
-Here's a concrete case where the intensity matters: an invoice with a dense table of line items that needs to be marked "PAID" before it's archived. At low opacity, the mark stays polite — readable, but letting the numbers underneath show through. At high opacity it becomes a proper stamp, fully legible no matter how busy the page underneath is. Whenever the marking needs to survive contact with a dense, image-heavy, or table-filled page, turn the opacity up.
+Take an invoice with a dense table of line items that needs a "PAID" mark before it's archived. At low opacity the mark is readable and the numbers underneath still show through. At high opacity it becomes a stamp you can read no matter how busy the page is. If the mark has to hold up on a dense, image-heavy, or table-filled page, turn the opacity up.
 
 ## How to add a watermark or stamp
 
 On the [watermark PDF tool](/watermark-pdf/):
 
 1. Drop your PDF into the upload box, or click it to browse your device.
-2. Choose **Add text** or **Add image**, and enter or upload what you want stamped onto the pages.
-3. Adjust opacity, rotation, and size — low opacity for a subtle watermark, high opacity for a bold stamp.
-
-One limitation worth knowing: text watermarks use a built-in font that covers letters, numbers, and Western European accents. For other scripts (Chinese, Arabic, Hindi and so on) or symbols like emoji, the tool will tell you rather than produce a blank watermark — add your text as an image instead, which works for any script.
+2. Choose **Add text** or **Add image**, then type the text or pick the image to put on the pages.
+3. Adjust opacity, rotation, and size. Use low opacity for a subtle watermark and high opacity for a bold stamp.
 4. Click the action button and download the result.
 
-Everything runs locally, entirely inside your browser — the PDF you're marking never gets uploaded anywhere to have text or an image drawn onto it.
+Text watermarks use a built-in font that covers letters, numbers, and Western European accents. If your text uses another script (Chinese, Arabic, Hindi, and so on) or symbols like emoji, the tool tells you instead of producing a blank watermark. Add that text as an image, which works for any script.
 
-## Removing a watermark: what's genuinely possible
+The whole job runs inside your browser tab. The PDF is never uploaded to have text or an image drawn on it.
 
-The same tool includes a **Remove watermarks** option, and it's worth being upfront about its actual scope, because "remove watermark" tools have a reputation for overpromising. Removal works reliably on watermarks and stamps that exist as separate PDF objects layered onto the page — which is how tools that follow the PDF specification properly (including this one) add them. In that case, removing the watermark object cleanly restores the original page content underneath, because the watermark was never merged into it.
+## When removing a watermark works
 
-What removal can't do is strip a watermark that's been flattened into the page content itself, or baked directly into a scanned image — for example, a watermark that was burned in during a print-and-rescan process, or an image where the watermark and the underlying photo are now the same pixels. There's no clean way to separate those back out without also damaging the content underneath, and any tool claiming otherwise is either working with a narrower definition of "watermark" than you'd expect, or overstating what it can do. We'd rather tell you the actual boundary than let you find out the hard way on a document you cared about.
+The same tool has a **Remove watermarks** option. "Remove watermark" tools have a habit of overpromising, so here is its exact scope. Removal works on watermarks and stamps stored as separate PDF objects layered onto the page, which is how tools that follow the PDF specification add them, this one included. Because the watermark was never merged into the page, deleting that object restores the original content underneath.
 
-## The irony of a watermark tool that doesn't watermark you
+Removal can't strip a watermark that was flattened into the page content or baked into a scanned image. A watermark burned in during a print-and-rescan, or a photo where the watermark and the picture are now the same pixels, can't be separated without damaging the content too. A tool that claims otherwise is either using a narrower definition of "watermark" than you'd expect or overstating what it does. We'd rather state the limit up front than have you discover it on a document you cared about.
 
-It's worth naming the obvious tension directly: a lot of "free" watermark tools add their own branding to your file as a condition of using them for free — which is a strange thing for a watermarking tool to do to your document without asking. Because this tool runs on your own device rather than a server, there's no processing cost per use to recoup, and so no reason to add anything to your file beyond what you explicitly asked for. The output contains your watermark or stamp — the one you configured — and nothing else.
+## A watermark tool that adds no watermark of its own
 
-For more on why that upsell pattern shows up across free PDF editors generally, not just watermark tools specifically, see our post on [why free PDF editors add watermarks](/blog/free-pdf-editors-watermarks/).
+Many "free" watermark tools add their own branding to your file as the price of the free tier. That's an odd thing for a watermarking tool to do to your document without asking. This tool runs on your device, not a server, so each use costs us nothing to process and there's nothing to recoup by marking your file. The output contains the watermark or stamp you configured and nothing else.
 
-## Why local processing matters here specifically
+That upsell pattern shows up across free PDF editors, not only watermark tools. Our post on [why free PDF editors add watermarks](/blog/free-pdf-editors-watermarks/) explains where it comes from.
 
-Watermarking and stamping often apply to documents that are already sensitive by nature — contracts mid-review, confidential drafts, approved-but-not-yet-public reports. Uploading a document to mark it as "CONFIDENTIAL" only to have that upload itself be the least confidential part of the process is a genuine irony worth avoiding. Running the whole operation locally means the file never has to leave your device to get marked, checked, or have a watermark stripped back out — the same in-browser engine handles both directions without a network request in either one.
+## Why local processing matters for watermarking
+
+Documents that get watermarked or stamped are often sensitive already: contracts mid-review, confidential drafts, approved reports that aren't public yet. Uploading a file to a stranger's server so it can be marked "CONFIDENTIAL" makes the upload the least confidential step in the process. Here the file never leaves your device to be marked, checked, or cleaned. The same in-browser engine adds and removes watermarks, and neither direction sends the file over the network.
