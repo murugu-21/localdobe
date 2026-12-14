@@ -86,13 +86,23 @@ visitor came from a tool page. To set it up:
    localdobe better?"). Launch it.
 2. Set `PUBLIC_POSTHOG_FEEDBACK_SURVEY_ID` to the survey's id and
    `PUBLIC_POSTHOG_FEEDBACK_QUESTION_ID` to the question's id (both are in the survey's
-   API instructions), as Cloudflare **build** variables beside the two above.
+   API instructions), as Cloudflare **build** variables beside the two above. The live
+   site is the `localdobe` Pages project, so from the repo, after `bunx cf auth login`:
+
+   ```bash
+   bunx cf pages edit localdobe --body '{"deployment_configs":{"production":{"env_vars":{
+     "PUBLIC_POSTHOG_FEEDBACK_SURVEY_ID":{"type":"plain_text","value":"<survey id>"},
+     "PUBLIC_POSTHOG_FEEDBACK_QUESTION_ID":{"type":"plain_text","value":"<question id>"}}}}}'
+   ```
+
+   The API merges `env_vars`, so the other build variables stay as they are.
 3. For an alert on each response, turn one on in the survey's **Notifications** tab.
 
 Both variables are optional and `astro dev` does not throw without them: `/feedback/` then
 offers the contact email alone. The form says a response was sent only when the SDK
-accepted the event, so a visitor whose ad-blocker stops PostHog sees an error and the
-email address instead. The SDK's own surveys extension stays disabled (`disable_surveys`),
+accepted the event, so a visitor whose ad-blocker stops the SDK from loading sees an error
+and the email address instead. A blocker that lets the SDK load but drops the send request
+is not detected: the event goes out with `send_instantly`, which reports no delivery result. The SDK's own surveys extension stays disabled (`disable_surveys`),
 since the form is the site's own UI.
 
 **Error stack traces are de-minified by source map upload.** The production build runs
