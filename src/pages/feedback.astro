@@ -3,10 +3,9 @@ import Base from '../layouts/Base.astro';
 import EmailLink from '../components/astro/EmailLink.astro';
 import FeedbackForm from '../components/FeedbackForm';
 
-// Responses land in a PostHog API survey (see DEPLOY.md). The question text is
-// sent with each response, so keep it in step with the survey's question.
 const surveyId = import.meta.env.PUBLIC_POSTHOG_FEEDBACK_SURVEY_ID?.trim();
 const questionId = import.meta.env.PUBLIC_POSTHOG_FEEDBACK_QUESTION_ID?.trim();
+// Sent with each response: keep it in step with the PostHog survey's question.
 const question = 'What would make localdobe better?';
 const description = 'Tell us what worked, what broke, or which PDF tool you want next. Feedback goes straight to the person who builds localdobe.';
 ---

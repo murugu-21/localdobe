@@ -131,9 +131,6 @@ export function toolFromPath(pathname: string): ToolId | undefined {
 // does exactly that).
 let sdk: PostHog | null = null;
 
-// The SDK boot, in flight or finished. Shared so the scheduled load and an
-// explicit one (sendFeedback) never load or init the SDK twice. Cleared when the
-// load fails, so a later call can try again.
 let booting: Promise<PostHog | null> | null = null;
 
 // Non-null only while the SDK is loading: calls made in that window are held
@@ -246,7 +243,6 @@ export async function initAnalytics(
   await startSdk(token, host, load);
 }
 
-/** The booted SDK, starting the load if nothing has yet; null when unconfigured or blocked. */
 function startSdk(token: string | undefined, host: string | undefined, load: SdkLoader): Promise<PostHog | null> {
   if (!token?.trim() || !host?.trim()) return Promise.resolve(null);
   booting ??= bootSdk(token.trim(), host.trim(), load);
@@ -339,7 +335,6 @@ async function bootSdk(token: string, host: string, load: SdkLoader): Promise<Po
   }
 }
 
-/** The token and host the layout rendered into <meta> tags (posthog.astro). */
 function readConfig(doc: Document): { token?: string; host?: string } {
   const meta = (name: string) =>
     doc.querySelector<HTMLMetaElement>(`meta[name="${name}"]`)?.getAttribute('content') ?? undefined;
@@ -385,7 +380,6 @@ export function bootAnalytics(root?: Document, load?: SdkLoader): Promise<void> 
   return Promise.resolve();
 }
 
-/** One answer to the feedback survey, an API-type survey in PostHog. */
 export interface Feedback {
   surveyId: string;
   questionId: string;
@@ -397,15 +391,11 @@ export interface Feedback {
 }
 
 /**
- * Sends a feedback response and resolves whether it went out.
+ * Resolves false when analytics is unconfigured, the SDK is blocked, or the SDK
+ * dropped the event. Never throws.
  *
- * Unlike `track`, this does not wait for the visitor's first interaction: it
- * starts the SDK load itself, then sends without batching. It resolves false
- * when analytics is unconfigured, the SDK is blocked, or the SDK dropped the
- * event, so the form never says "sent" when nothing was. It never throws.
- *
- * `text` is the one free-text property the site sends. The visitor typed it
- * into a form that asks them not to paste document contents.
+ * `text` is the one free-text property the site sends, an exception to the
+ * PRIVACY rule above: the form asks visitors not to paste document contents.
  */
 export async function sendFeedback(feedback: Feedback, load: SdkLoader = loadSdk): Promise<boolean> {
   const { surveyId, questionId, question, text, fromPath } = feedback;

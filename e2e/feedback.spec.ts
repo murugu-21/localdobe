@@ -1,16 +1,8 @@
 import { test, expect, type Page } from '@playwright/test';
 import { gotoHydrated } from './navigation';
 
-/**
- * The feedback form sends one `survey sent` event and only then says so.
- *
- * Like analytics.spec.ts, an init script wraps `capture` the moment
- * initAnalytics assigns the SDK to `window.posthog`. This wrapper does not call
- * through: posthog-js drops every capture from a WebDriver browser (see
- * DEPLOY.md) and returns undefined, which the form rightly reports as a
- * failure. Returning a value stands in for the SDK accepting the event.
- * playwright.config.ts builds with fixed survey and question ids.
- */
+// The capture wrapper does not call through: posthog-js drops every capture
+// from a WebDriver browser and returns undefined.
 
 interface PostHogCall { event: string; props: Record<string, unknown> }
 

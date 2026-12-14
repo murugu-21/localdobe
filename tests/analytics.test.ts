@@ -149,7 +149,6 @@ async function freshAnalytics() {
 
 function fakeSdk(calls: Array<[string, unknown, unknown?]>) {
   return {
-    // The real SDK returns the event it queued, and undefined when it dropped it.
     capture: (event: string, props?: Record<string, unknown>, options?: Record<string, unknown>) => {
       calls.push([event, props, options]);
       return { event };
@@ -292,7 +291,6 @@ describe('sendFeedback', () => {
     fromPath: '/merge-pdf/',
   };
 
-  /** A page whose layout rendered the PostHog meta tags, or none when unconfigured. */
   function installDocument(configured = true) {
     g.document = {
       querySelector: (selector: string) => {
@@ -322,7 +320,6 @@ describe('sendFeedback', () => {
       tool: 'merge-pdf',
     });
     expect((props as Record<string, unknown>).$survey_submission_id).toEqual(expect.any(String));
-    // Sent now, not batched, so a visitor who closes the tab still gets it out.
     expect(options).toMatchObject({ send_instantly: true });
   });
 
@@ -360,7 +357,6 @@ describe('sendFeedback', () => {
     installWindow('/feedback/', { posthog: false });
     installDocument();
     const analytics = await freshAnalytics();
-    // posthog-js returns undefined from capture for bots and opted-out visitors.
     const sdk = { ...fakeSdk([]), capture: () => undefined };
 
     await expect(analytics.sendFeedback(feedback, async () => sdk)).resolves.toBe(false);

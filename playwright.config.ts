@@ -16,10 +16,6 @@ export default defineConfig({
     // "Process from config.webServer exited early" even though the daemon is healthy.
     // Setting ASTRO_PREVIEW_BACKGROUND forces the normal blocking foreground server
     // regardless of the calling shell. See node_modules/astro/dist/cli/preview/index.js.
-    //
-    // The PostHog values are fixed fakes so the build always ships analytics and
-    // the feedback form, whatever .env holds. The e2e specs block every
-    // off-origin request, so nothing reaches a real project.
     env: {
       ASTRO_PREVIEW_BACKGROUND: '1',
       PUBLIC_POSTHOG_PROJECT_TOKEN: 'phc_e2e',
