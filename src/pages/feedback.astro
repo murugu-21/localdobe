@@ -5,8 +5,6 @@ import FeedbackForm from '../components/FeedbackForm';
 
 const surveyId = import.meta.env.PUBLIC_POSTHOG_FEEDBACK_SURVEY_ID?.trim();
 const questionId = import.meta.env.PUBLIC_POSTHOG_FEEDBACK_QUESTION_ID?.trim();
-// Sent with each response: keep it in step with the PostHog survey's question.
-const question = 'What would make localdobe better?';
 const description = 'Tell us what worked, what broke, or which PDF tool you want next. Feedback goes straight to the person who builds localdobe.';
 ---
 <Base title="Send feedback | localdobe" {description} canonicalPath="/feedback">
@@ -18,7 +16,7 @@ const description = 'Tell us what worked, what broke, or which PDF tool you want
     </p>
     {surveyId && questionId ? (
       <div class="not-prose mt-8">
-        <FeedbackForm client:load surveyId={surveyId} questionId={questionId} {question} />
+        <FeedbackForm client:load />
       </div>
     ) : (
       <p>The feedback form is not set up on this copy of the site, so please send email instead.</p>

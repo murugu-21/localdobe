@@ -1,6 +1,8 @@
 ---
 const apiKey = import.meta.env.PUBLIC_POSTHOG_PROJECT_TOKEN;
 const apiHost = import.meta.env.PUBLIC_POSTHOG_HOST;
+const feedbackSurvey = import.meta.env.PUBLIC_POSTHOG_FEEDBACK_SURVEY_ID?.trim();
+const feedbackQuestion = import.meta.env.PUBLIC_POSTHOG_FEEDBACK_QUESTION_ID?.trim();
 
 if (import.meta.env.DEV && !apiKey) {
   throw new Error(
@@ -26,5 +28,11 @@ if (import.meta.env.DEV && !apiHost) {
   <>
     <meta name="ph-token" content={apiKey} />
     <meta name="ph-host" content={apiHost} />
+    {feedbackSurvey && feedbackQuestion && (
+      <>
+        <meta name="ph-feedback-survey" content={feedbackSurvey} />
+        <meta name="ph-feedback-question" content={feedbackQuestion} />
+      </>
+    )}
   </>
 )}

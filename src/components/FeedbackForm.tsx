@@ -2,19 +2,13 @@ import { useState, type FormEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { sendFeedback } from '../lib/analytics';
+import { FEEDBACK_QUESTION, sendFeedback } from '../lib/analytics';
 
 const MAX_LENGTH = 2000;
 
 type Status = 'idle' | 'sending' | 'sent' | 'failed';
 
-interface Props {
-  surveyId: string;
-  questionId: string;
-  question: string;
-}
-
-export default function FeedbackForm({ surveyId, questionId, question }: Props) {
+export default function FeedbackForm() {
   const [text, setText] = useState('');
   const [status, setStatus] = useState<Status>('idle');
 
@@ -22,8 +16,8 @@ export default function FeedbackForm({ surveyId, questionId, question }: Props) 
     event.preventDefault();
     if (status === 'sending' || !text.trim()) return;
     setStatus('sending');
-    const fromPath = new URLSearchParams(window.location.search).get('from') ?? '';
-    const sent = await sendFeedback({ surveyId, questionId, question, text: text.trim(), fromPath });
+    const fromPath = new URLSearchParams(window.location.search).get('from') ?? window.location.pathname;
+    const sent = await sendFeedback({ text: text.trim(), fromPath });
     setStatus(sent ? 'sent' : 'failed');
     if (sent) setText('');
   }
@@ -41,7 +35,7 @@ export default function FeedbackForm({ surveyId, questionId, question }: Props) 
 
   return (
     <form onSubmit={onSubmit} className="grid gap-3">
-      <Label htmlFor="feedback-text">{question}</Label>
+      <Label htmlFor="feedback-text">{FEEDBACK_QUESTION}</Label>
       <Textarea
         id="feedback-text"
         data-testid="feedback-text"

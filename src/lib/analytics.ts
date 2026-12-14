@@ -335,10 +335,15 @@ async function bootSdk(token: string, host: string, load: SdkLoader): Promise<Po
   }
 }
 
-function readConfig(doc: Document): { token?: string; host?: string } {
+function readConfig(doc: Document): { token?: string; host?: string; surveyId?: string; questionId?: string } {
   const meta = (name: string) =>
-    doc.querySelector<HTMLMetaElement>(`meta[name="${name}"]`)?.getAttribute('content') ?? undefined;
-  return { token: meta('ph-token'), host: meta('ph-host') };
+    doc.querySelector<HTMLMetaElement>(`meta[name="${name}"]`)?.getAttribute('content')?.trim() || undefined;
+  return {
+    token: meta('ph-token'),
+    host: meta('ph-host'),
+    surveyId: meta('ph-feedback-survey'),
+    questionId: meta('ph-feedback-question'),
+  };
 }
 
 /**
@@ -380,28 +385,33 @@ export function bootAnalytics(root?: Document, load?: SdkLoader): Promise<void> 
   return Promise.resolve();
 }
 
+/** Sent with each response, so keep it in step with the PostHog survey's question. */
+export const FEEDBACK_QUESTION = 'What would make localdobe better?';
+
 export interface Feedback {
-  surveyId: string;
-  questionId: string;
-  /** The question as the visitor saw it; PostHog shows it beside the answer. */
-  question: string;
   text: string;
   /** The page the visitor came from. Only a tool slug from it is sent. */
   fromPath: string;
 }
 
+export function feedbackEnabled(): boolean {
+  if (typeof document === 'undefined') return false;
+  const { token, host, surveyId, questionId } = readConfig(document);
+  return Boolean(token && host && surveyId && questionId);
+}
+
 /**
- * Resolves false when analytics is unconfigured, the SDK is blocked, or the SDK
- * dropped the event. Never throws.
+ * Resolves false when analytics or the feedback survey is unconfigured, the SDK
+ * is blocked, or the SDK dropped the event. Never throws.
  *
  * `text` is the one free-text property the site sends, an exception to the
  * PRIVACY rule above: the form asks visitors not to paste document contents.
  */
-export async function sendFeedback(feedback: Feedback, load: SdkLoader = loadSdk): Promise<boolean> {
-  const { surveyId, questionId, question, text, fromPath } = feedback;
-  if (!surveyId.trim() || !questionId.trim() || !text.trim() || typeof document === 'undefined') return false;
+export async function sendFeedback({ text, fromPath }: Feedback, load: SdkLoader = loadSdk): Promise<boolean> {
+  if (!text.trim() || typeof document === 'undefined') return false;
   try {
-    const { token, host } = readConfig(document);
+    const { token, host, surveyId, questionId } = readConfig(document);
+    if (!surveyId || !questionId) return false;
     const ph = await startSdk(token, host, load);
     if (!ph) return false;
     const tool = toolFromPath(fromPath);
@@ -410,7 +420,7 @@ export async function sendFeedback(feedback: Feedback, load: SdkLoader = loadSdk
       {
         $survey_id: surveyId,
         [`$survey_response_${questionId}`]: text,
-        $survey_questions: [{ id: questionId, question }],
+        $survey_questions: [{ id: questionId, question: FEEDBACK_QUESTION }],
         $survey_submission_id: crypto.randomUUID(),
         $survey_completed: true,
         ...(tool ? { tool } : {}),

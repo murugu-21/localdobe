@@ -283,19 +283,19 @@ describe('reportError', () => {
 });
 
 describe('sendFeedback', () => {
-  const feedback = {
-    surveyId: 'survey-1',
-    questionId: 'question-1',
-    question: 'What would make localdobe better?',
-    text: 'Please add a PDF to Word tool.',
-    fromPath: '/merge-pdf/',
+  const feedback = { text: 'Please add a PDF to Word tool.', fromPath: '/merge-pdf/' };
+  const fullConfig: Record<string, string> = {
+    'ph-token': 'token',
+    'ph-host': 'https://e.example',
+    'ph-feedback-survey': 'survey-1',
+    'ph-feedback-question': 'question-1',
   };
 
-  function installDocument(configured = true) {
+  function installDocument(config: Record<string, string> = fullConfig) {
     g.document = {
       querySelector: (selector: string) => {
-        if (!configured) return null;
-        return { getAttribute: () => (selector.includes('ph-token') ? 'token' : 'https://e.example') };
+        const name = /meta\[name="([^"]+)"\]/.exec(selector)?.[1] ?? '';
+        return name in config ? { getAttribute: () => config[name] } : null;
       },
       defaultView: null,
     } as unknown as Document;
@@ -335,7 +335,17 @@ describe('sendFeedback', () => {
 
   it('resolves false when analytics is not configured', async () => {
     installWindow('/feedback/', { posthog: false });
-    installDocument(false);
+    installDocument({});
+    const analytics = await freshAnalytics();
+    const load = vi.fn(async () => fakeSdk([]));
+
+    await expect(analytics.sendFeedback(feedback, load)).resolves.toBe(false);
+    expect(load).not.toHaveBeenCalled();
+  });
+
+  it('resolves false without loading the SDK when the feedback survey is not configured', async () => {
+    installWindow('/feedback/', { posthog: false });
+    installDocument({ 'ph-token': 'token', 'ph-host': 'https://e.example' });
     const analytics = await freshAnalytics();
     const load = vi.fn(async () => fakeSdk([]));
 
@@ -374,5 +384,29 @@ describe('sendFeedback', () => {
     await booting;
     await expect(sent).resolves.toBe(true);
     expect(load).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('feedbackEnabled', () => {
+  function installMeta(names: string[]) {
+    g.document = {
+      querySelector: (selector: string) =>
+        names.some((name) => selector.includes(`"${name}"`)) ? { getAttribute: () => 'x' } : null,
+    } as unknown as Document;
+  }
+
+  it('is true only when analytics and the feedback survey are both configured', async () => {
+    const { feedbackEnabled } = await freshAnalytics();
+    installMeta(['ph-token', 'ph-host', 'ph-feedback-survey', 'ph-feedback-question']);
+    expect(feedbackEnabled()).toBe(true);
+    installMeta(['ph-token', 'ph-host']);
+    expect(feedbackEnabled()).toBe(false);
+    installMeta(['ph-feedback-survey', 'ph-feedback-question']);
+    expect(feedbackEnabled()).toBe(false);
+  });
+
+  it('is false outside the browser', async () => {
+    const { feedbackEnabled } = await freshAnalytics();
+    expect(feedbackEnabled()).toBe(false);
   });
 });
