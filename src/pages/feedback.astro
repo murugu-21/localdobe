@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import EmailLink from '../components/astro/EmailLink.astro';
+import FeedbackForm from '../components/FeedbackForm';
+
+// Responses land in a PostHog API survey (see DEPLOY.md). The question text is
+// sent with each response, so keep it in step with the survey's question.
+const surveyId = import.meta.env.PUBLIC_POSTHOG_FEEDBACK_SURVEY_ID?.trim();
+const questionId = import.meta.env.PUBLIC_POSTHOG_FEEDBACK_QUESTION_ID?.trim();
+const question = 'What would make localdobe better?';
+const description = 'Tell us what worked, what broke, or which PDF tool you want next. Feedback goes straight to the person who builds localdobe.';
+---
+<Base title="Send feedback | localdobe" {description} canonicalPath="/feedback">
+  <article class="prose prose-slate mx-auto max-w-3xl px-4 pt-12 dark:prose-invert">
+    <h1>Send feedback</h1>
+    <p>
+      Tell us what worked, what broke, or which tool you want next. One person builds
+      localdobe and reads every message.
+    </p>
+    {surveyId && questionId ? (
+      <div class="not-prose mt-8">
+        <FeedbackForm client:idle surveyId={surveyId} questionId={questionId} {question} />
+      </div>
+    ) : (
+      <p>The feedback form is not set up on this copy of the site, so please send email instead.</p>
+    )}
+    <p>
+      Prefer email? Write to <EmailLink class="font-medium text-accent underline underline-offset-2 hover:text-ink" />.
+      What you send through this form goes to PostHog, our analytics provider, as described in
+      the <a href="/privacy/">privacy policy</a>.
+    </p>
+  </article>
+</Base>

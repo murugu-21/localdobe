@@ -6,6 +6,9 @@ interface ImportMetaEnv {
   /** PostHog browser analytics configuration. */
   readonly PUBLIC_POSTHOG_PROJECT_TOKEN?: string;
   readonly PUBLIC_POSTHOG_HOST?: string;
+  /** The PostHog API survey and its open-text question that /feedback/ answers. */
+  readonly PUBLIC_POSTHOG_FEEDBACK_SURVEY_ID?: string;
+  readonly PUBLIC_POSTHOG_FEEDBACK_QUESTION_ID?: string;
 }
 
 interface ImportMeta {

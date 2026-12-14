@@ -299,7 +299,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
         <footer class="mt-24 border-t border-border py-10 text-center text-sm text-muted">
           <p class="font-medium">No watermarks. No uploads. No signup.</p>
           <p class="mt-2">
-            © 2026 localdobe · <a href="/privacy/" class="underline">Privacy</a> · <a href="/about/" class="underline">About</a> · <EmailLink class="underline" label="Contact" /> · <a href="/blog/" class="underline">Blog</a> · <a href="https://github.com/murugu-21/localdobe" class="underline" target="_blank" rel="noopener">Open source</a>
+            © 2026 localdobe · <a href="/privacy/" class="underline">Privacy</a> · <a href="/about/" class="underline">About</a> · <EmailLink class="underline" label="Contact" /> · <a href={`/feedback/?from=${encodeURIComponent(Astro.url.pathname)}`} class="underline">Feedback</a> · <a href="/blog/" class="underline">Blog</a> · <a href="https://github.com/murugu-21/localdobe" class="underline" target="_blank" rel="noopener">Open source</a>
           </p>
           <p class="mt-3">
             No ads and no paid tier, so{' '}
