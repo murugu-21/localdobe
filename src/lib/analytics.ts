@@ -30,6 +30,7 @@ interface PostHog {
   init(token: string, config: Record<string, unknown>): void;
   startSessionRecording(): void;
   displaySurvey(surveyId: string, options: Record<string, unknown>): void;
+  getSurveys(callback: () => void): void;
 }
 
 /** Injectable for tests; production dynamic-imports the real browser SDK. */
@@ -398,12 +399,17 @@ export interface Feedback {
 /**
  * Opens the feedback survey as PostHog's popover. ignoreConditions stays false so
  * the SDK still skips a visitor who already answered or dismissed it.
+ *
+ * With automatic display off the SDK never fetches the survey list on its own,
+ * and displaySurvey only looks there, so getSurveys has to load it first.
  */
 export function promptFeedback(): void {
   if (typeof document === 'undefined') return;
   const { surveyId } = readConfig(document);
   if (!surveyId) return;
-  send((ph) => ph.displaySurvey(surveyId, { displayType: 'popover', ignoreConditions: false, ignoreDelay: true }));
+  send((ph) =>
+    ph.getSurveys(() => ph.displaySurvey(surveyId, { displayType: 'popover', ignoreConditions: false, ignoreDelay: true })),
+  );
 }
 
 /**

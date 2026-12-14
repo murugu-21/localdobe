@@ -22,12 +22,14 @@ async function setUpSink(page: Page, { accept }: { accept: boolean }) {
       set: (ph: {
         capture: (event: string, props?: Record<string, unknown>) => unknown;
         displaySurvey: (surveyId: string, options: Record<string, unknown>) => void;
+        getSurveys: (callback: () => void) => void;
       }) => {
         value = ph;
         ph.capture = (event, props) => {
           window.__phCalls!.push({ event, props: props ?? {} });
           return accept ? { event } : undefined;
         };
+        ph.getSurveys = (callback) => callback();
         ph.displaySurvey = (surveyId, options) => {
           window.__phCalls!.push({ event: 'displaySurvey', props: { surveyId, ...options } });
         };

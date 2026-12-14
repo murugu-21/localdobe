@@ -400,7 +400,7 @@ describe('promptFeedback', () => {
     installSurvey('survey-1');
     const analytics = await freshAnalytics();
     const displaySurvey = vi.fn();
-    await analytics.initAnalytics('token', 'https://e.example', async () => ({ ...fakeSdk([]), displaySurvey }));
+    await analytics.initAnalytics('token', 'https://e.example', async () => ({ ...fakeSdk([]), displaySurvey, getSurveys: (cb: () => void) => cb() }));
 
     analytics.promptFeedback();
 
@@ -412,7 +412,7 @@ describe('promptFeedback', () => {
     installSurvey();
     const analytics = await freshAnalytics();
     const displaySurvey = vi.fn();
-    await analytics.initAnalytics('token', 'https://e.example', async () => ({ ...fakeSdk([]), displaySurvey }));
+    await analytics.initAnalytics('token', 'https://e.example', async () => ({ ...fakeSdk([]), displaySurvey, getSurveys: (cb: () => void) => cb() }));
 
     analytics.promptFeedback();
 
