@@ -98,6 +98,10 @@ PUBLIC_POSTHOG_PROJECT_TOKEN=phc_...       # your project token
 PUBLIC_POSTHOG_HOST=https://us.i.posthog.com   # or your own proxy; the default in .env.example is localdobe's
 ```
 
+The feedback form at `/feedback/` also needs `PUBLIC_POSTHOG_FEEDBACK_SURVEY_ID` and
+`PUBLIC_POSTHOG_FEEDBACK_QUESTION_ID`, a PostHog API survey with one open-text question (see
+DEPLOY.md). Without them the page shows the contact email instead.
+
 Both are inlined into the HTML at build time, so a change needs a rebuild. `src/pages/privacy.astro`
 describes the public instance's analytics; update it if yours differs.
 

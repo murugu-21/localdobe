@@ -76,6 +76,25 @@ runtime Worker variable does nothing — both must be set as Cloudflare **build*
 emitted at all and analytics no-ops (and `astro dev` throws, to stop the misconfiguration
 going unnoticed).
 
+**Feedback form.** `/feedback/` (linked from the footer) sends each response to PostHog as
+an answer to an *API* survey, so there is no backend: `sendFeedback` in
+`src/lib/analytics.ts` captures a `survey sent` event, with a `tool` property when the
+visitor came from a tool page. To set it up:
+
+1. In PostHog, create a survey with presentation **API** and one **open text** question
+   whose text matches `question` in `src/pages/feedback.astro` ("What would make
+   localdobe better?"). Launch it.
+2. Set `PUBLIC_POSTHOG_FEEDBACK_SURVEY_ID` to the survey's id and
+   `PUBLIC_POSTHOG_FEEDBACK_QUESTION_ID` to the question's id (both are in the survey's
+   API instructions), as Cloudflare **build** variables beside the two above.
+3. For an alert on each response, turn one on in the survey's **Notifications** tab.
+
+Both variables are optional and `astro dev` does not throw without them: `/feedback/` then
+offers the contact email alone. The form says a response was sent only when the SDK
+accepted the event, so a visitor whose ad-blocker stops PostHog sees an error and the
+email address instead. The SDK's own surveys extension stays disabled (`disable_surveys`),
+since the form is the site's own UI.
+
 **Error stack traces are de-minified by source map upload.** The production build runs
 `@posthog/rollup-plugin` (`astro.config.mjs`), enabled only when `POSTHOG_API_KEY` (a
 personal API key with error-tracking write) and `POSTHOG_PROJECT_ID` are set — add both
