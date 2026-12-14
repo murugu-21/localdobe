@@ -76,14 +76,23 @@ runtime Worker variable does nothing — both must be set as Cloudflare **build*
 emitted at all and analytics no-ops (and `astro dev` throws, to stop the misconfiguration
 going unnoticed).
 
-**Feedback form.** `/feedback/` (linked from the footer) sends each response to PostHog as
-an answer to an *API* survey, so there is no backend: `sendFeedback` in
-`src/lib/analytics.ts` captures a `survey sent` event, with a `tool` property when the
-visitor came from a tool page. To set it up:
+**Feedback.** Responses are answers to one PostHog survey, so there is no backend. Visitors
+reach it two ways:
 
-1. In PostHog, create a survey with presentation **API** and one **open text** question
-   whose text matches `question` in `src/pages/feedback.astro` ("What would make
-   localdobe better?"). Launch it.
+- **A popover after a download.** PostHog's own survey popover, shown when the visitor
+  fires `result_downloaded`. Everything about it (trigger, look, how often it shows) is
+  set in the PostHog dashboard; the site only leaves the SDK's surveys extension enabled.
+- **`/feedback/`**, linked from the footer. The site's own form: `sendFeedback` in
+  `src/lib/analytics.ts` captures a `survey sent` event for the same survey, with a `tool`
+  property when the visitor came from a tool page.
+
+To set it up:
+
+1. In PostHog, create a survey with presentation **Popover** and one **open text**
+   question whose text matches `FEEDBACK_QUESTION` in `src/lib/analytics.ts` ("What would
+   make localdobe better?"). Under **Display conditions**, show it when the user sends the
+   event `result_downloaded`, and set a wait period so a returning visitor isn't asked
+   every time. Match the colours to the site under **Customization**. Launch it.
 2. Set `PUBLIC_POSTHOG_FEEDBACK_SURVEY_ID` to the survey's id and
    `PUBLIC_POSTHOG_FEEDBACK_QUESTION_ID` to the question's id (both are in the survey's
    API instructions), as Cloudflare **build** variables beside the two above. The live
@@ -102,8 +111,7 @@ Both variables are optional and `astro dev` does not throw without them: `/feedb
 offers the contact email alone. The form says a response was sent only when the SDK
 accepted the event, so a visitor whose ad-blocker stops the SDK from loading sees an error
 and the email address instead. A blocker that lets the SDK load but drops the send request
-is not detected: the event goes out with `send_instantly`, which reports no delivery result. The SDK's own surveys extension stays disabled (`disable_surveys`),
-since the form is the site's own UI.
+is not detected: the event goes out with `send_instantly`, which reports no delivery result.
 
 **Error stack traces are de-minified by source map upload.** The production build runs
 `@posthog/rollup-plugin` (`astro.config.mjs`), enabled only when `POSTHOG_API_KEY` (a

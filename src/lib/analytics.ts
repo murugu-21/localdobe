@@ -295,9 +295,8 @@ async function bootSdk(token: string, host: string, load: SdkLoader): Promise<Po
       // Extensions this site does not use. Each is a separate script the SDK
       // would otherwise fetch and evaluate after boot. Heatmaps and dead clicks
       // stay on by project decision, so their plugin still loads on interaction.
-      // Feedback goes through sendFeedback as an API survey, which needs none
-      // of the surveys extension's UI.
-      disable_surveys: true,
+      // Surveys stay on too: the feedback popover after a download is a PostHog
+      // survey (see DEPLOY.md).
       capture_performance: false,
     });
     sdk = ph;
