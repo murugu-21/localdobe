@@ -23,7 +23,8 @@
 import { onFirstInteraction } from './first-interaction';
 
 interface PostHog {
-  capture(event: string, properties?: Record<string, string | number | boolean>): void;
+  /** Returns the queued event, or undefined when the SDK dropped it (bot, opted out). */
+  capture(event: string, properties?: Record<string, unknown>, options?: { send_instantly?: boolean }): unknown;
   captureException(error: unknown, properties?: Record<string, string | number | boolean>): void;
   register(properties: Record<string, string | number | boolean>): void;
   init(token: string, config: Record<string, unknown>): void;
@@ -129,6 +130,11 @@ export function toolFromPath(pathname: string): ToolId | undefined {
 // is used even if something else reassigns window.posthog (the PostHog toolbar
 // does exactly that).
 let sdk: PostHog | null = null;
+
+// The SDK boot, in flight or finished. Shared so the scheduled load and an
+// explicit one (sendFeedback) never load or init the SDK twice. Cleared when the
+// load fails, so a later call can try again.
+let booting: Promise<PostHog | null> | null = null;
 
 // Non-null only while the SDK is loading: calls made in that window are held
 // here and replayed on arrival. Null when analytics was never initialised
@@ -237,12 +243,22 @@ export async function initAnalytics(
   host: string | undefined,
   load: SdkLoader = loadSdk,
 ): Promise<void> {
-  if (!token?.trim() || !host?.trim() || sdk) return;
+  await startSdk(token, host, load);
+}
+
+/** The booted SDK, starting the load if nothing has yet; null when unconfigured or blocked. */
+function startSdk(token: string | undefined, host: string | undefined, load: SdkLoader): Promise<PostHog | null> {
+  if (!token?.trim() || !host?.trim()) return Promise.resolve(null);
+  booting ??= bootSdk(token.trim(), host.trim(), load);
+  return booting;
+}
+
+async function bootSdk(token: string, host: string, load: SdkLoader): Promise<PostHog | null> {
   pending ??= [];
   try {
     const ph = await load();
-    ph.init(token.trim(), {
-      api_host: host.trim().replace(/\/$/, ''),
+    ph.init(token, {
+      api_host: host.replace(/\/$/, ''),
       // PostHog's real domain, not the proxy — the toolbar needs it.
       ui_host: 'https://us.posthog.com',
       defaults: '2026-01-30',
@@ -283,6 +299,8 @@ export async function initAnalytics(
       // Extensions this site does not use. Each is a separate script the SDK
       // would otherwise fetch and evaluate after boot. Heatmaps and dead clicks
       // stay on by project decision, so their plugin still loads on interaction.
+      // Feedback goes through sendFeedback as an API survey, which needs none
+      // of the surveys extension's UI.
       disable_surveys: true,
       capture_performance: false,
     });
@@ -310,12 +328,22 @@ export async function initAnalytics(
         // one bad replay must not drop the rest
       }
     }
+    return ph;
   } catch {
     // SDK chunk blocked or offline: stop buffering and let calls no-op.
     stopEarlyErrors?.();
     stopEarlyErrors = null;
     pending = null;
+    booting = null;
+    return null;
   }
+}
+
+/** The token and host the layout rendered into <meta> tags (posthog.astro). */
+function readConfig(doc: Document): { token?: string; host?: string } {
+  const meta = (name: string) =>
+    doc.querySelector<HTMLMetaElement>(`meta[name="${name}"]`)?.getAttribute('content') ?? undefined;
+  return { token: meta('ph-token'), host: meta('ph-host') };
 }
 
 /**
@@ -334,10 +362,7 @@ export async function initAnalytics(
 export function bootAnalytics(root?: Document, load?: SdkLoader): Promise<void> {
   const doc = root ?? (typeof document !== 'undefined' ? document : undefined);
   if (!doc) return Promise.resolve();
-  const meta = (name: string) =>
-    doc.querySelector<HTMLMetaElement>(`meta[name="${name}"]`)?.getAttribute('content') ?? undefined;
-  const token = meta('ph-token');
-  const host = meta('ph-host');
+  const { token, host } = readConfig(doc);
   if (!token || !host) return Promise.resolve();
   const win = doc.defaultView as (Window & typeof globalThis) | null;
   if (win && !stopEarlyErrors) {
@@ -358,4 +383,52 @@ export function bootAnalytics(root?: Document, load?: SdkLoader): Promise<void> 
   if (root || load) return initAnalytics(token, host, load);
   scheduleSdkLoad(() => void initAnalytics(token, host), win ?? window);
   return Promise.resolve();
+}
+
+/** One answer to the feedback survey, an API-type survey in PostHog. */
+export interface Feedback {
+  surveyId: string;
+  questionId: string;
+  /** The question as the visitor saw it; PostHog shows it beside the answer. */
+  question: string;
+  text: string;
+  /** The page the visitor came from. Only a tool slug from it is sent. */
+  fromPath: string;
+}
+
+/**
+ * Sends a feedback response and resolves whether it went out.
+ *
+ * Unlike `track`, this does not wait for the visitor's first interaction: it
+ * starts the SDK load itself, then sends without batching. It resolves false
+ * when analytics is unconfigured, the SDK is blocked, or the SDK dropped the
+ * event, so the form never says "sent" when nothing was. It never throws.
+ *
+ * `text` is the one free-text property the site sends. The visitor typed it
+ * into a form that asks them not to paste document contents.
+ */
+export async function sendFeedback(feedback: Feedback, load: SdkLoader = loadSdk): Promise<boolean> {
+  const { surveyId, questionId, question, text, fromPath } = feedback;
+  if (!surveyId.trim() || !questionId.trim() || !text.trim() || typeof document === 'undefined') return false;
+  try {
+    const { token, host } = readConfig(document);
+    const ph = await startSdk(token, host, load);
+    if (!ph) return false;
+    const tool = toolFromPath(fromPath);
+    const sent = ph.capture(
+      'survey sent',
+      {
+        $survey_id: surveyId,
+        [`$survey_response_${questionId}`]: text,
+        $survey_questions: [{ id: questionId, question }],
+        $survey_submission_id: crypto.randomUUID(),
+        $survey_completed: true,
+        ...(tool ? { tool } : {}),
+      },
+      { send_instantly: true },
+    );
+    return sent !== undefined;
+  } catch {
+    return false;
+  }
 }

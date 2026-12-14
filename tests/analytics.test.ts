@@ -16,6 +16,7 @@ interface FakeWindow {
 const g = globalThis as unknown as {
   window?: FakeWindow;
   posthog?: FakeSink;
+  document?: Document;
 };
 
 /**
@@ -45,6 +46,7 @@ function installWindow(pathname = '/compress-pdf/', opts: { posthog?: boolean } 
 afterEach(() => {
   delete g.window;
   delete g.posthog;
+  delete g.document;
   vi.useRealTimers();
 });
 
@@ -145,9 +147,13 @@ async function freshAnalytics() {
   return import('../src/lib/analytics');
 }
 
-function fakeSdk(calls: Array<[string, unknown]>) {
+function fakeSdk(calls: Array<[string, unknown, unknown?]>) {
   return {
-    capture: (event: string, props?: Record<string, unknown>) => { calls.push([event, props]); },
+    // The real SDK returns the event it queued, and undefined when it dropped it.
+    capture: (event: string, props?: Record<string, unknown>, options?: Record<string, unknown>) => {
+      calls.push([event, props, options]);
+      return { event };
+    },
     captureException: (error: unknown, props?: Record<string, unknown>) => { calls.push(['$exception', { error, props }]); },
     register: () => {},
     init: () => {},
@@ -274,5 +280,103 @@ describe('reportError', () => {
   it('does nothing when analytics was never initialised', () => {
     installWindow('/', { posthog: false });
     expect(() => reportError(new Error('boom'))).not.toThrow();
+  });
+});
+
+describe('sendFeedback', () => {
+  const feedback = {
+    surveyId: 'survey-1',
+    questionId: 'question-1',
+    question: 'What would make localdobe better?',
+    text: 'Please add a PDF to Word tool.',
+    fromPath: '/merge-pdf/',
+  };
+
+  /** A page whose layout rendered the PostHog meta tags, or none when unconfigured. */
+  function installDocument(configured = true) {
+    g.document = {
+      querySelector: (selector: string) => {
+        if (!configured) return null;
+        return { getAttribute: () => (selector.includes('ph-token') ? 'token' : 'https://e.example') };
+      },
+      defaultView: null,
+    } as unknown as Document;
+  }
+
+  it('loads the SDK at once and sends the response as a survey event', async () => {
+    installWindow('/feedback/', { posthog: false });
+    installDocument();
+    const analytics = await freshAnalytics();
+    const calls: Array<[string, unknown, unknown?]> = [];
+
+    await expect(analytics.sendFeedback(feedback, async () => fakeSdk(calls))).resolves.toBe(true);
+
+    expect(calls).toHaveLength(1);
+    const [event, props, options] = calls[0];
+    expect(event).toBe('survey sent');
+    expect(props).toMatchObject({
+      $survey_id: 'survey-1',
+      '$survey_response_question-1': 'Please add a PDF to Word tool.',
+      $survey_questions: [{ id: 'question-1', question: 'What would make localdobe better?' }],
+      $survey_completed: true,
+      tool: 'merge-pdf',
+    });
+    expect((props as Record<string, unknown>).$survey_submission_id).toEqual(expect.any(String));
+    // Sent now, not batched, so a visitor who closes the tab still gets it out.
+    expect(options).toMatchObject({ send_instantly: true });
+  });
+
+  it('only tags the tool when the visitor came from a tool page', async () => {
+    installWindow('/feedback/', { posthog: false });
+    installDocument();
+    const analytics = await freshAnalytics();
+    const calls: Array<[string, unknown, unknown?]> = [];
+
+    await analytics.sendFeedback({ ...feedback, fromPath: 'https://evil.example/<script>' }, async () => fakeSdk(calls));
+    expect(calls[0][1]).not.toHaveProperty('tool');
+  });
+
+  it('resolves false when analytics is not configured', async () => {
+    installWindow('/feedback/', { posthog: false });
+    installDocument(false);
+    const analytics = await freshAnalytics();
+    const load = vi.fn(async () => fakeSdk([]));
+
+    await expect(analytics.sendFeedback(feedback, load)).resolves.toBe(false);
+    expect(load).not.toHaveBeenCalled();
+  });
+
+  it('resolves false when the SDK is blocked', async () => {
+    installWindow('/feedback/', { posthog: false });
+    installDocument();
+    const analytics = await freshAnalytics();
+
+    await expect(
+      analytics.sendFeedback(feedback, async () => { throw new Error('chunk blocked'); }),
+    ).resolves.toBe(false);
+  });
+
+  it('resolves false when the SDK drops the event', async () => {
+    installWindow('/feedback/', { posthog: false });
+    installDocument();
+    const analytics = await freshAnalytics();
+    // posthog-js returns undefined from capture for bots and opted-out visitors.
+    const sdk = { ...fakeSdk([]), capture: () => undefined };
+
+    await expect(analytics.sendFeedback(feedback, async () => sdk)).resolves.toBe(false);
+  });
+
+  it('shares one SDK load with the scheduled boot', async () => {
+    installWindow('/feedback/', { posthog: false });
+    installDocument();
+    const analytics = await freshAnalytics();
+    const calls: Array<[string, unknown, unknown?]> = [];
+    const load = vi.fn(async () => fakeSdk(calls));
+
+    const booting = analytics.initAnalytics('token', 'https://e.example', load);
+    const sent = analytics.sendFeedback(feedback, load);
+    await booting;
+    await expect(sent).resolves.toBe(true);
+    expect(load).toHaveBeenCalledTimes(1);
   });
 });
