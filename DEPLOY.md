@@ -79,9 +79,11 @@ going unnoticed).
 **Feedback.** Responses are answers to one PostHog survey, so there is no backend. Visitors
 reach it two ways:
 
-- **A popover after a download.** PostHog's own survey popover, shown when the visitor
-  fires `result_downloaded`. Everything about it (trigger, look, how often it shows) is
-  set in the PostHog dashboard; the site only leaves the SDK's surveys extension enabled.
+- **A popover after a download.** PostHog's own survey popover. `DownloadResult` calls
+  `promptFeedback` (`src/lib/analytics.ts`) on every download, and the SDK runs with
+  `disable_surveys_automatic_display`, so the survey never pops up anywhere else, whatever
+  its dashboard display conditions say. The SDK still skips a visitor who already
+  answered or dismissed it; the look and wait period are set in the dashboard.
 - **`/feedback/`**, linked from the footer. The site's own form: `sendFeedback` in
   `src/lib/analytics.ts` captures a `survey sent` event for the same survey, with a `tool`
   property when the visitor came from a tool page.
@@ -90,9 +92,8 @@ To set it up:
 
 1. In PostHog, create a survey with presentation **Popover** and one **open text**
    question whose text matches `FEEDBACK_QUESTION` in `src/lib/analytics.ts` ("What would
-   make localdobe better?"). Under **Display conditions**, show it when the user sends the
-   event `result_downloaded`, and set a wait period so a returning visitor isn't asked
-   every time. Match the colours to the site under **Customization**. Launch it.
+   make localdobe better?"). Set a wait period so a returning visitor isn't asked every
+   time, and match the colours to the site under **Customization**. Launch it.
 2. Set `PUBLIC_POSTHOG_FEEDBACK_SURVEY_ID` to the survey's id and
    `PUBLIC_POSTHOG_FEEDBACK_QUESTION_ID` to the question's id (both are in the survey's
    API instructions), as Cloudflare **build** variables beside the two above. The live

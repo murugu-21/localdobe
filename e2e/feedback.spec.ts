@@ -19,11 +19,17 @@ async function setUpSink(page: Page, { accept }: { accept: boolean }) {
     Object.defineProperty(window, 'posthog', {
       configurable: true,
       get: () => value,
-      set: (ph: { capture: (event: string, props?: Record<string, unknown>) => unknown }) => {
+      set: (ph: {
+        capture: (event: string, props?: Record<string, unknown>) => unknown;
+        displaySurvey: (surveyId: string, options: Record<string, unknown>) => void;
+      }) => {
         value = ph;
         ph.capture = (event, props) => {
           window.__phCalls!.push({ event, props: props ?? {} });
           return accept ? { event } : undefined;
+        };
+        ph.displaySurvey = (surveyId, options) => {
+          window.__phCalls!.push({ event: 'displaySurvey', props: { surveyId, ...options } });
         };
       },
     });
@@ -61,6 +67,26 @@ test('a dropped response shows the failure and keeps the text', async ({ page })
   await expect(page.getByRole('alert')).toContainText('could not be sent');
   await expect(page.getByTestId('feedback-text')).toHaveValue('This should not vanish.');
   await expect(page.locator('article a[href^="mailto:"]')).toBeVisible();
+});
+
+test('downloading a result, not uploading a file, opens the feedback popover', async ({ page }) => {
+  await setUpSink(page, { accept: true });
+  await gotoHydrated(page, '/merge-pdf/');
+  const popovers = async () =>
+    (await page.evaluate(() => window.__phCalls ?? [])).filter((c) => c.event === 'displaySurvey');
+
+  await page.getByTestId('file-input').setInputFiles(['e2e/.fixtures/a.pdf', 'e2e/.fixtures/b.pdf']);
+  await page.getByTestId('run-tool').click();
+  await expect(page.getByTestId('download-result')).toBeVisible();
+  await expect.poll(() => page.evaluate(() => !!window.posthog)).toBe(true);
+  expect(await popovers()).toEqual([]);
+
+  const download = page.waitForEvent('download');
+  await page.getByTestId('download-result').click();
+  await download;
+  await expect.poll(popovers).toEqual([
+    { event: 'displaySurvey', props: expect.objectContaining({ surveyId: 'e2e-feedback-survey', displayType: 'popover' }) },
+  ]);
 });
 
 test('the footer links to feedback from the page the visitor is on', async ({ page }) => {

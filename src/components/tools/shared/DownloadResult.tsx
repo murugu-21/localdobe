@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { track } from '../../../lib/analytics';
+import { promptFeedback, track } from '../../../lib/analytics';
 import { downloadBytes } from '../../../lib/download';
 import { REPLAY_MASK } from '../../../lib/replay';
 
@@ -16,6 +16,7 @@ export function DownloadResult({ filename, bytes, note, mime = 'application/pdf'
       output_type: filename.split('.').pop()?.toLowerCase() ?? 'unknown',
     });
     downloadBytes(filename, bytes, mime);
+    promptFeedback();
   }
 
   return (

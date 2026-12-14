@@ -387,26 +387,35 @@ describe('sendFeedback', () => {
   });
 });
 
-describe('feedbackEnabled', () => {
-  function installMeta(names: string[]) {
+describe('promptFeedback', () => {
+  function installSurvey(surveyId?: string) {
     g.document = {
       querySelector: (selector: string) =>
-        names.some((name) => selector.includes(`"${name}"`)) ? { getAttribute: () => 'x' } : null,
+        surveyId && selector.includes('"ph-feedback-survey"') ? { getAttribute: () => surveyId } : null,
     } as unknown as Document;
   }
 
-  it('is true only when analytics and the feedback survey are both configured', async () => {
-    const { feedbackEnabled } = await freshAnalytics();
-    installMeta(['ph-token', 'ph-host', 'ph-feedback-survey', 'ph-feedback-question']);
-    expect(feedbackEnabled()).toBe(true);
-    installMeta(['ph-token', 'ph-host']);
-    expect(feedbackEnabled()).toBe(false);
-    installMeta(['ph-feedback-survey', 'ph-feedback-question']);
-    expect(feedbackEnabled()).toBe(false);
+  it('opens the feedback survey as a popover that still honours the survey settings', async () => {
+    installWindow('/merge-pdf/', { posthog: false });
+    installSurvey('survey-1');
+    const analytics = await freshAnalytics();
+    const displaySurvey = vi.fn();
+    await analytics.initAnalytics('token', 'https://e.example', async () => ({ ...fakeSdk([]), displaySurvey }));
+
+    analytics.promptFeedback();
+
+    expect(displaySurvey).toHaveBeenCalledWith('survey-1', expect.objectContaining({ displayType: 'popover', ignoreConditions: false }));
   });
 
-  it('is false outside the browser', async () => {
-    const { feedbackEnabled } = await freshAnalytics();
-    expect(feedbackEnabled()).toBe(false);
+  it('does nothing when the feedback survey is not configured', async () => {
+    installWindow('/merge-pdf/', { posthog: false });
+    installSurvey();
+    const analytics = await freshAnalytics();
+    const displaySurvey = vi.fn();
+    await analytics.initAnalytics('token', 'https://e.example', async () => ({ ...fakeSdk([]), displaySurvey }));
+
+    analytics.promptFeedback();
+
+    expect(displaySurvey).not.toHaveBeenCalled();
   });
 });

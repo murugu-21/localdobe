@@ -29,6 +29,7 @@ interface PostHog {
   register(properties: Record<string, string | number | boolean>): void;
   init(token: string, config: Record<string, unknown>): void;
   startSessionRecording(): void;
+  displaySurvey(surveyId: string, options: Record<string, unknown>): void;
 }
 
 /** Injectable for tests; production dynamic-imports the real browser SDK. */
@@ -295,8 +296,9 @@ async function bootSdk(token: string, host: string, load: SdkLoader): Promise<Po
       // Extensions this site does not use. Each is a separate script the SDK
       // would otherwise fetch and evaluate after boot. Heatmaps and dead clicks
       // stay on by project decision, so their plugin still loads on interaction.
-      // Surveys stay on too: the feedback popover after a download is a PostHog
-      // survey (see DEPLOY.md).
+      // The feedback survey pops up only from promptFeedback, after a download,
+      // whatever display conditions the dashboard holds.
+      disable_surveys_automatic_display: true,
       capture_performance: false,
     });
     sdk = ph;
@@ -393,10 +395,15 @@ export interface Feedback {
   fromPath: string;
 }
 
-export function feedbackEnabled(): boolean {
-  if (typeof document === 'undefined') return false;
-  const { token, host, surveyId, questionId } = readConfig(document);
-  return Boolean(token && host && surveyId && questionId);
+/**
+ * Opens the feedback survey as PostHog's popover. ignoreConditions stays false so
+ * the SDK still skips a visitor who already answered or dismissed it.
+ */
+export function promptFeedback(): void {
+  if (typeof document === 'undefined') return;
+  const { surveyId } = readConfig(document);
+  if (!surveyId) return;
+  send((ph) => ph.displaySurvey(surveyId, { displayType: 'popover', ignoreConditions: false, ignoreDelay: true }));
 }
 
 /**
